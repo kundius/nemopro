@@ -7575,11 +7575,25 @@ th.forum-headline__replies {
   padding: 20px 0;
 }
 
+.selection-eq-item + .selection-eq-item {
+  margin-top: 32px;
+}
+
+.selection-eq-item__title {
+  color: $color-dark-lighter;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 18px;
+  background-color: $color-light-lighter;
+  padding: 18px 15px;
+  margin: 0 0 16px;
+}
+
 .selection-eq-item__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: stretch;
-  gap: 40px;
+  gap: 16px;
 
   @media (max-width: $breakpoint-small-max) {
     grid-template-columns: 1fr;
@@ -7634,24 +7648,11 @@ th.forum-headline__replies {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   text-transform: uppercase;
-  position: relative;
   margin: 15px 0 0;
   margin-top: auto;
-
-  &:before {
-    content: "";
-    display: block;
-    height: 3px;
-    width: 100%;
-    position: absolute;
-    z-index: 10;
-    left: 0;
-    top: 50%;
-    margin-top: -1px;
-    background-color: #f5f5f5;
-  }
 }
 
 .selection-eq-item__more-link {
@@ -7682,6 +7683,8 @@ th.forum-headline__replies {
 
   &:hover {
     background-color: #ffb000;
+    color: #000;
+    text-decoration: none;
 
     &:before {
       border-color: transparent transparent transparent #ffb000;
@@ -12258,6 +12261,19 @@ textarea.order-control {
   position: absolute;
   right: 0;
   top: 0;
+}
+
+// Панель раскрывается справа налево
+.u-product-share_to-left {
+  .u-product-share__box {
+    left: auto;
+    right: 0;
+  }
+
+  .u-product-share__box-inner {
+    left: 0;
+    right: auto;
+  }
 }
 
 .u-product-price {
