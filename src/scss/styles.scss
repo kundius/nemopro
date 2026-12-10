@@ -7589,9 +7589,16 @@ th.forum-headline__replies {
 
 .selection-eq-item__media {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
   min-width: 0;
+}
+
+.selection-eq-item__image-link {
+  display: block;
+  max-width: 100%;
 }
 
 .selection-eq-item__image {
@@ -7604,6 +7611,11 @@ th.forum-headline__replies {
     margin: 0 auto;
     max-width: 320px;
   }
+}
+
+.selection-eq-item__share {
+  display: flex;
+  justify-content: center;
 }
 
 .selection-eq-item__content {
