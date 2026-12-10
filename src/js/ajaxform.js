@@ -37,8 +37,8 @@ var AjaxForm = {
                     response.form = form;
                     $(document).trigger('af_complete', response);
                     if (!response.success) {
-                        AjaxForm.Message.error(response.message);
                         if (response.data) {
+                            var messages = '';
                             var key, value, focused;
                             for (key in response.data) {
                                 if (response.data.hasOwnProperty(key)) {
@@ -47,10 +47,14 @@ var AjaxForm = {
                                         focused = true;
                                     }
                                     value = response.data[key];
+                                    messages += value;
                                     form.find('.error_' + key).html(value).addClass('error');
                                     form.find('[name="' + key + '"]').addClass('error');
                                 }
                             }
+                            AjaxForm.Message.error(messages);
+                        } else {
+                            AjaxForm.Message.error(response.message);
                         }
                     }
                     else {
