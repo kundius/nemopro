@@ -7468,9 +7468,17 @@ th.forum-headline__replies {
 
 .page-article-links {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin: 32px 0 0;
+
+  @media (max-width: $breakpoint-medium-max) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: $breakpoint-mini-max) {
+    grid-template-columns: 1fr;
+  }
 }
 
 .page-article-links__item {
