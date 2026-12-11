@@ -7466,63 +7466,6 @@ th.forum-headline__replies {
   }
 }
 
-.page-article-links {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  margin: 32px 0 0;
-
-  @media (max-width: $breakpoint-medium-max) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  @media (max-width: $breakpoint-mini-max) {
-    grid-template-columns: 1fr;
-  }
-}
-
-.page-article-links__item {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 58px;
-  padding: 10px;
-  border: 1px solid $color-dark-lighter;
-  border-radius: 4px;
-  background-color: #fff;
-  color: #000;
-  text-decoration: none;
-  overflow: hidden;
-  transition: color 0.2s linear;
-
-  &:hover {
-    color: $color-medium-lighter;
-    text-decoration: underline;
-  }
-}
-
-.page-article-links__name {
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-transform: uppercase;
-}
-
-.page-article-links__image {
-  width: 80px;
-  flex-shrink: 0;
-  margin-left: 10px;
-
-  img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin-left: auto;
-  }
-}
-
 .page-404-html {
   height: 100%;
 }
