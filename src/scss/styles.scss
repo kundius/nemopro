@@ -7612,6 +7612,7 @@ th.forum-headline__replies {
 }
 
 .selection-eq-item__title {
+  display: block;
   color: $color-dark-lighter;
   font-size: 18px;
   font-weight: 600;
@@ -7619,6 +7620,12 @@ th.forum-headline__replies {
   background-color: $color-light-lighter;
   padding: 18px 15px;
   margin: 0 0 16px;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-medium-lighter;
+    text-decoration: none;
+  }
 }
 
 .selection-eq-item__layout {
