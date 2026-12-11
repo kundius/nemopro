@@ -12384,7 +12384,7 @@ textarea.order-control {
   margin: 2px 0 0 4px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 4px;
   background-color: $color-light-darker;
   color: $color-dark-lighter;
   cursor: pointer;
@@ -12405,7 +12405,7 @@ textarea.order-control {
     color: #fff;
   }
 
-  &_copied {
+  &.u-product-share__copy_copied {
     background-color: #4caf50;
     color: #fff;
   }
