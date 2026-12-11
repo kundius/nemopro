@@ -12396,8 +12396,8 @@ textarea.order-control {
   padding: 0;
   border: 0;
   border-radius: 4px;
-  background-color: $color-light-darker;
-  color: $color-dark-lighter;
+  background-color: $color-dark-lighter;
+  color: #fff;
   cursor: pointer;
   vertical-align: top;
   transition:
@@ -12412,7 +12412,7 @@ textarea.order-control {
   }
 
   &:hover {
-    background-color: $color-dark-lighter;
+    background-color: $color-medium-lighter;
     color: #fff;
   }
 
