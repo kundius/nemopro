@@ -17192,6 +17192,40 @@ $(".js-share-dropdown").each(function () {
     dropdown.hide();
   });
 });
+$(".js-share-copy").on("click", function (e) {
+  e.preventDefault();
+  e.stopPropagation();
+  var button = $(this);
+  var url = window.location.href;
+  var defaultTitle = button.attr("title");
+  var done = function done() {
+    button.addClass("u-product-share__copy_copied");
+    button.attr("title", "Скопировано");
+    window.setTimeout(function () {
+      button.removeClass("u-product-share__copy_copied");
+      button.attr("title", defaultTitle);
+    }, 2000);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(done)["catch"](function () {});
+    return;
+  }
+  var textarea = document.createElement("textarea");
+  textarea.value = url;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.top = "-1000px";
+  textarea.style.left = "-1000px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  try {
+    document.execCommand("copy");
+    done();
+  } catch (error) {
+    // ignore
+  }
+  document.body.removeChild(textarea);
+});
 $(".u-rating__add").click(function () {
   if ($("#comment-form").is(":visible")) {
     $(this).removeClass("u-rating__add_active");

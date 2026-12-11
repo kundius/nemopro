@@ -12362,6 +12362,52 @@ textarea.order-control {
   .u-product-share__box-inner {
     left: 0;
     right: auto;
+    width: 268px;
+  }
+
+  &.uk-open .u-product-share__box {
+    width: 268px;
+  }
+
+  .ya-share2 {
+    display: inline-block;
+    vertical-align: top;
+  }
+}
+
+.u-product-share__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: $color-light-darker;
+  color: $color-dark-lighter;
+  cursor: pointer;
+  vertical-align: top;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  &:hover {
+    background-color: $color-dark-lighter;
+    color: #fff;
+  }
+
+  &_copied {
+    background-color: #4caf50;
+    color: #fff;
   }
 }
 
