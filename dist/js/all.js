@@ -17196,7 +17196,8 @@ $(".js-share-copy").on("click", function (e) {
   e.preventDefault();
   e.stopPropagation();
   var button = $(this);
-  var url = window.location.href;
+  var dataUrl = (button.attr("data-url") || "").trim();
+  var url = dataUrl && dataUrl.indexOf("[[") === -1 ? dataUrl : window.location.href;
   var defaultTitle = button.attr("title");
   var done = function done() {
     button.addClass("u-product-share__copy_copied");

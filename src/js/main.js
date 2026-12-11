@@ -740,7 +740,9 @@ $(".js-share-copy").on("click", function (e) {
   e.stopPropagation();
 
   const button = $(this);
-  const url = window.location.href;
+  const dataUrl = (button.attr("data-url") || "").trim();
+  const url =
+    dataUrl && dataUrl.indexOf("[[") === -1 ? dataUrl : window.location.href;
   const defaultTitle = button.attr("title");
 
   const done = () => {
