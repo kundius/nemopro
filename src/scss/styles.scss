@@ -12358,15 +12358,26 @@ textarea.order-control {
     left: auto;
     right: 0;
   }
+}
+
+// Если в виджете есть своя кнопка копирования —
+// ширина панели подстраивается под содержимое
+.u-product-share:has(.u-product-share__copy) {
+  .u-product-share__box {
+    width: max-content;
+    max-width: 0;
+    transition: max-width 0.3s ease;
+  }
 
   .u-product-share__box-inner {
-    left: 0;
-    right: auto;
-    width: 268px;
+    position: static;
+    width: max-content;
+    padding: 8px;
   }
 
   &.uk-open .u-product-share__box {
-    width: 268px;
+    width: max-content;
+    max-width: 320px;
   }
 
   .ya-share2 {
