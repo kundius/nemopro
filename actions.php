@@ -147,6 +147,74 @@ try {
                 'url' => $modx->getOption('site_url') . $filepath
             ];
             break;
+        case 'comment/upload':
+            // Картинка для комментария форума: вставляется в текст как html,
+            // в БД (TicketFile) не пишется. Только для авторизованных на сайте.
+            if (!$modx->user->isAuthenticated('web')) {
+                http_response_code(403);
+                throw new RuntimeException('Требуется авторизация.');
+            }
+            if (empty($_POST['upload_token']) || empty($_SESSION['comment_upload_token'])
+                || !hash_equals($_SESSION['comment_upload_token'], (string)$_POST['upload_token'])) {
+                http_response_code(403);
+                throw new RuntimeException('Неверный или устаревший токен. Обновите страницу.');
+            }
+            if (!isset($_FILES['file']['error']) || is_array($_FILES['file']['error'])) {
+                throw new RuntimeException('Invalid parameters.');
+            }
+            switch ($_FILES['file']['error']) {
+                case UPLOAD_ERR_OK:
+                    break;
+                case UPLOAD_ERR_NO_FILE:
+                    throw new RuntimeException('Файл не выбран.');
+                case UPLOAD_ERR_INI_SIZE:
+                case UPLOAD_ERR_FORM_SIZE:
+                    throw new RuntimeException('Файл слишком большой.');
+                default:
+                    throw new RuntimeException('Ошибка загрузки файла.');
+            }
+            if ($_FILES['file']['size'] > 50 * 1024 * 1024) {
+                throw new RuntimeException('Файл больше 50 МБ.');
+            }
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mimeMap = array(
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif',
+                'image/webp' => 'webp',
+            );
+            $mime = $finfo->file($_FILES['file']['tmp_name']);
+            if (!isset($mimeMap[$mime])) {
+                throw new RuntimeException('Можно загружать только изображения: jpg, png, gif, webp.');
+            }
+            $ext = $mimeMap[$mime];
+            $originalName = isset($_FILES['file']['name']) ? basename((string)$_FILES['file']['name']) : '';
+            $originalName = preg_replace('/[\x00-\x1F\x7F\/\\\\]+/u', '', $originalName);
+            $base = pathinfo($originalName, PATHINFO_FILENAME);
+            $safeBase = trim((string)preg_replace('/[^A-Za-z0-9._-]+/', '-', $base), '-.');
+            $sha = sha1_file($_FILES['file']['tmp_name']);
+            if ($safeBase === '') {
+                $safeBase = 'image-' . substr($sha, 0, 8);
+            }
+            $safeName = $safeBase . '.' . $ext;
+            $relDir = 'assets/images/comments/' . $sha;
+            $absDir = $_SERVER['DOCUMENT_ROOT'] . '/' . $relDir;
+            if (!is_dir($absDir) && !mkdir($absDir, 0775, true) && !is_dir($absDir)) {
+                throw new RuntimeException('Не удалось создать каталог для файла.');
+            }
+            $absFile = $absDir . '/' . $safeName;
+            if (!is_file($absFile)) {
+                if (!move_uploaded_file($_FILES['file']['tmp_name'], $absFile)) {
+                    throw new RuntimeException('Не удалось сохранить файл.');
+                }
+                @chmod($absFile, 0644);
+            }
+            $response = [
+                'success' => true,
+                'url' => '/' . $relDir . '/' . $safeName,
+                'name' => $safeName,
+            ];
+            break;
     }
 } catch (RuntimeException $e) {
     $response = [
