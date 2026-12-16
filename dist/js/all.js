@@ -13984,680 +13984,903 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
 "use strict";
 
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-/*! Magnific Popup - v1.1.0 - 2016-02-20
-* http://dimsemenov.com/plugins/magnific-popup/
-* Copyright (c) 2016 Dmitry Semenov; */
-!function (a) {
-  "function" == typeof define && define.amd ? define(["jquery"], a) : a("object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) ? require("jquery") : window.jQuery || window.Zepto);
-}(function (a) {
-  var b,
-    c,
-    d,
-    e,
-    f,
-    g,
-    h = "Close",
-    i = "BeforeClose",
-    j = "AfterClose",
-    k = "BeforeAppend",
-    l = "MarkupParse",
-    m = "Open",
-    n = "Change",
-    o = "mfp",
-    p = "." + o,
-    q = "mfp-ready",
-    r = "mfp-removing",
-    s = "mfp-prevent-close",
-    t = function t() {},
-    u = !!window.jQuery,
-    v = a(window),
-    w = function w(a, c) {
-      b.ev.on(o + a + p, c);
-    },
-    x = function x(b, c, d, e) {
-      var f = document.createElement("div");
-      return f.className = "mfp-" + b, d && (f.innerHTML = d), e ? c && c.appendChild(f) : (f = a(f), c && f.appendTo(c)), f;
-    },
-    y = function y(c, d) {
-      b.ev.triggerHandler(o + c, d), b.st.callbacks && (c = c.charAt(0).toLowerCase() + c.slice(1), b.st.callbacks[c] && b.st.callbacks[c].apply(b, a.isArray(d) ? d : [d]));
-    },
-    z = function z(c) {
-      return c === g && b.currTemplate.closeBtn || (b.currTemplate.closeBtn = a(b.st.closeMarkup.replace("%title%", b.st.tClose)), g = c), b.currTemplate.closeBtn;
-    },
-    A = function A() {
-      a.magnificPopup.instance || (b = new t(), b.init(), a.magnificPopup.instance = b);
-    },
-    B = function B() {
-      var a = document.createElement("p").style,
-        b = ["ms", "O", "Moz", "Webkit"];
-      if (void 0 !== a.transition) return !0;
-      for (; b.length;) if (b.pop() + "Transition" in a) return !0;
-      return !1;
-    };
-  t.prototype = {
-    constructor: t,
-    init: function init() {
-      var c = navigator.appVersion;
-      b.isLowIE = b.isIE8 = document.all && !document.addEventListener, b.isAndroid = /android/gi.test(c), b.isIOS = /iphone|ipad|ipod/gi.test(c), b.supportsTransition = B(), b.probablyMobile = b.isAndroid || b.isIOS || /(Opera Mini)|Kindle|webOS|BlackBerry|(Opera Mobi)|(Windows Phone)|IEMobile/i.test(navigator.userAgent), d = a(document), b.popupsCache = {};
-    },
-    open: function open(c) {
-      var e;
-      if (c.isObj === !1) {
-        b.items = c.items.toArray(), b.index = 0;
-        var g,
-          h = c.items;
-        for (e = 0; e < h.length; e++) if (g = h[e], g.parsed && (g = g.el[0]), g === c.el[0]) {
-          b.index = e;
-          break;
-        }
-      } else b.items = a.isArray(c.items) ? c.items : [c.items], b.index = c.index || 0;
-      if (b.isOpen) return void b.updateItemHTML();
-      b.types = [], f = "", c.mainEl && c.mainEl.length ? b.ev = c.mainEl.eq(0) : b.ev = d, c.key ? (b.popupsCache[c.key] || (b.popupsCache[c.key] = {}), b.currTemplate = b.popupsCache[c.key]) : b.currTemplate = {}, b.st = a.extend(!0, {}, a.magnificPopup.defaults, c), b.fixedContentPos = "auto" === b.st.fixedContentPos ? !b.probablyMobile : b.st.fixedContentPos, b.st.modal && (b.st.closeOnContentClick = !1, b.st.closeOnBgClick = !1, b.st.showCloseBtn = !1, b.st.enableEscapeKey = !1), b.bgOverlay || (b.bgOverlay = x("bg").on("click" + p, function () {
-        b.close();
-      }), b.wrap = x("wrap").attr("tabindex", -1).on("click" + p, function (a) {
-        b._checkIfClose(a.target) && b.close();
-      }), b.container = x("container", b.wrap)), b.contentContainer = x("content"), b.st.preloader && (b.preloader = x("preloader", b.container, b.st.tLoading));
-      var i = a.magnificPopup.modules;
-      for (e = 0; e < i.length; e++) {
-        var j = i[e];
-        j = j.charAt(0).toUpperCase() + j.slice(1), b["init" + j].call(b);
-      }
-      y("BeforeOpen"), b.st.showCloseBtn && (b.st.closeBtnInside ? (w(l, function (a, b, c, d) {
-        c.close_replaceWith = z(d.type);
-      }), f += " mfp-close-btn-in") : b.wrap.append(z())), b.st.alignTop && (f += " mfp-align-top"), b.fixedContentPos ? b.wrap.css({
-        overflow: b.st.overflowY,
-        overflowX: "hidden",
-        overflowY: b.st.overflowY
-      }) : b.wrap.css({
-        top: v.scrollTop(),
-        position: "absolute"
-      }), (b.st.fixedBgPos === !1 || "auto" === b.st.fixedBgPos && !b.fixedContentPos) && b.bgOverlay.css({
-        height: d.height(),
-        position: "absolute"
-      }), b.st.enableEscapeKey && d.on("keyup" + p, function (a) {
-        27 === a.keyCode && b.close();
-      }), v.on("resize" + p, function () {
-        b.updateSize();
-      }), b.st.closeOnContentClick || (f += " mfp-auto-cursor"), f && b.wrap.addClass(f);
-      var k = b.wH = v.height(),
-        n = {};
-      if (b.fixedContentPos && b._hasScrollBar(k)) {
-        var o = b._getScrollbarSize();
-        o && (n.marginRight = o);
-      }
-      b.fixedContentPos && (b.isIE7 ? a("body, html").css("overflow", "hidden") : n.overflow = "hidden");
-      var r = b.st.mainClass;
-      return b.isIE7 && (r += " mfp-ie7"), r && b._addClassToMFP(r), b.updateItemHTML(), y("BuildControls"), a("html").css(n), b.bgOverlay.add(b.wrap).prependTo(b.st.prependTo || a(document.body)), b._lastFocusedEl = document.activeElement, setTimeout(function () {
-        b.content ? (b._addClassToMFP(q), b._setFocus()) : b.bgOverlay.addClass(q), d.on("focusin" + p, b._onFocusIn);
-      }, 16), b.isOpen = !0, b.updateSize(k), y(m), c;
-    },
-    close: function close() {
-      b.isOpen && (y(i), b.isOpen = !1, b.st.removalDelay && !b.isLowIE && b.supportsTransition ? (b._addClassToMFP(r), setTimeout(function () {
-        b._close();
-      }, b.st.removalDelay)) : b._close());
-    },
-    _close: function _close() {
-      y(h);
-      var c = r + " " + q + " ";
-      if (b.bgOverlay.detach(), b.wrap.detach(), b.container.empty(), b.st.mainClass && (c += b.st.mainClass + " "), b._removeClassFromMFP(c), b.fixedContentPos) {
-        var e = {
-          marginRight: ""
-        };
-        b.isIE7 ? a("body, html").css("overflow", "") : e.overflow = "", a("html").css(e);
-      }
-      d.off("keyup" + p + " focusin" + p), b.ev.off(p), b.wrap.attr("class", "mfp-wrap").removeAttr("style"), b.bgOverlay.attr("class", "mfp-bg"), b.container.attr("class", "mfp-container"), !b.st.showCloseBtn || b.st.closeBtnInside && b.currTemplate[b.currItem.type] !== !0 || b.currTemplate.closeBtn && b.currTemplate.closeBtn.detach(), b.st.autoFocusLast && b._lastFocusedEl && a(b._lastFocusedEl).focus(), b.currItem = null, b.content = null, b.currTemplate = null, b.prevHeight = 0, y(j);
-    },
-    updateSize: function updateSize(a) {
-      if (b.isIOS) {
-        var c = document.documentElement.clientWidth / window.innerWidth,
-          d = window.innerHeight * c;
-        b.wrap.css("height", d), b.wH = d;
-      } else b.wH = a || v.height();
-      b.fixedContentPos || b.wrap.css("height", b.wH), y("Resize");
-    },
-    updateItemHTML: function updateItemHTML() {
-      var c = b.items[b.index];
-      b.contentContainer.detach(), b.content && b.content.detach(), c.parsed || (c = b.parseEl(b.index));
-      var d = c.type;
-      if (y("BeforeChange", [b.currItem ? b.currItem.type : "", d]), b.currItem = c, !b.currTemplate[d]) {
-        var f = b.st[d] ? b.st[d].markup : !1;
-        y("FirstMarkupParse", f), f ? b.currTemplate[d] = a(f) : b.currTemplate[d] = !0;
-      }
-      e && e !== c.type && b.container.removeClass("mfp-" + e + "-holder");
-      var g = b["get" + d.charAt(0).toUpperCase() + d.slice(1)](c, b.currTemplate[d]);
-      b.appendContent(g, d), c.preloaded = !0, y(n, c), e = c.type, b.container.prepend(b.contentContainer), y("AfterChange");
-    },
-    appendContent: function appendContent(a, c) {
-      b.content = a, a ? b.st.showCloseBtn && b.st.closeBtnInside && b.currTemplate[c] === !0 ? b.content.find(".mfp-close").length || b.content.append(z()) : b.content = a : b.content = "", y(k), b.container.addClass("mfp-" + c + "-holder"), b.contentContainer.append(b.content);
-    },
-    parseEl: function parseEl(c) {
-      var d,
-        e = b.items[c];
-      if (e.tagName ? e = {
-        el: a(e)
-      } : (d = e.type, e = {
-        data: e,
-        src: e.src
-      }), e.el) {
-        for (var f = b.types, g = 0; g < f.length; g++) if (e.el.hasClass("mfp-" + f[g])) {
-          d = f[g];
-          break;
-        }
-        e.src = e.el.attr("data-mfp-src"), e.src || (e.src = e.el.attr("href"));
-      }
-      return e.type = d || b.st.type || "inline", e.index = c, e.parsed = !0, b.items[c] = e, y("ElementParse", e), b.items[c];
-    },
-    addGroup: function addGroup(a, c) {
-      var d = function d(_d) {
-        _d.mfpEl = this, b._openClick(_d, a, c);
+!function (e, t) {
+  if ("object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) && "object" == (typeof module === "undefined" ? "undefined" : _typeof(module))) module.exports = t();else if ("function" == typeof define && define.amd) define([], t);else {
+    var n = t();
+    for (var o in n) ("object" == (typeof exports === "undefined" ? "undefined" : _typeof(exports)) ? exports : e)[o] = n[o];
+  }
+}(window, function () {
+  return function (e) {
+    var t = {};
+    function n(o) {
+      if (t[o]) return t[o].exports;
+      var i = t[o] = {
+        i: o,
+        l: !1,
+        exports: {}
       };
-      c || (c = {});
-      var e = "click.magnificPopup";
-      c.mainEl = a, c.items ? (c.isObj = !0, a.off(e).on(e, d)) : (c.isObj = !1, c.delegate ? a.off(e).on(e, c.delegate, d) : (c.items = a, a.off(e).on(e, d)));
-    },
-    _openClick: function _openClick(c, d, e) {
-      var f = void 0 !== e.midClick ? e.midClick : a.magnificPopup.defaults.midClick;
-      if (f || !(2 === c.which || c.ctrlKey || c.metaKey || c.altKey || c.shiftKey)) {
-        var g = void 0 !== e.disableOn ? e.disableOn : a.magnificPopup.defaults.disableOn;
-        if (g) if (a.isFunction(g)) {
-          if (!g.call(b)) return !0;
-        } else if (v.width() < g) return !0;
-        c.type && (c.preventDefault(), b.isOpen && c.stopPropagation()), e.el = a(c.mfpEl), e.delegate && (e.items = d.find(e.delegate)), b.open(e);
+      return e[o].call(i.exports, i, i.exports, n), i.l = !0, i.exports;
+    }
+    return n.m = e, n.c = t, n.d = function (e, t, o) {
+      n.o(e, t) || Object.defineProperty(e, t, {
+        enumerable: !0,
+        get: o
+      });
+    }, n.r = function (e) {
+      "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, {
+        value: "Module"
+      }), Object.defineProperty(e, "__esModule", {
+        value: !0
+      });
+    }, n.t = function (e, t) {
+      if (1 & t && (e = n(e)), 8 & t) return e;
+      if (4 & t && "object" == _typeof(e) && e && e.__esModule) return e;
+      var o = Object.create(null);
+      if (n.r(o), Object.defineProperty(o, "default", {
+        enumerable: !0,
+        value: e
+      }), 2 & t && "string" != typeof e) for (var i in e) n.d(o, i, function (t) {
+        return e[t];
+      }.bind(null, i));
+      return o;
+    }, n.n = function (e) {
+      var t = e && e.__esModule ? function () {
+        return e["default"];
+      } : function () {
+        return e;
+      };
+      return n.d(t, "a", t), t;
+    }, n.o = function (e, t) {
+      return Object.prototype.hasOwnProperty.call(e, t);
+    }, n.p = "", n(n.s = 0);
+  }([function (e, t, n) {
+    "use strict";
+
+    n.r(t);
+    var o,
+      i = "fslightbox-",
+      s = "".concat(i, "styles"),
+      r = "".concat(i, "cursor-grabbing"),
+      a = "".concat(i, "full-dimension"),
+      c = "".concat(i, "flex-centered"),
+      l = "".concat(i, "open"),
+      u = "".concat(i, "transform-transition"),
+      d = "".concat(i, "absoluted"),
+      f = "".concat(i, "slide-btn"),
+      p = "".concat(f, "-container"),
+      h = "".concat(i, "fade-in"),
+      g = "".concat(i, "fade-out"),
+      m = h + "-strong",
+      b = g + "-strong",
+      v = "".concat(i, "opacity-"),
+      x = "".concat(v, "1");
+    function y(e) {
+      return (y = "function" == typeof Symbol && "symbol" == _typeof(Symbol.iterator) ? function (e) {
+        return _typeof(e);
+      } : function (e) {
+        return e && "function" == typeof Symbol && e.constructor === Symbol && e !== Symbol.prototype ? "symbol" : _typeof(e);
+      })(e);
+    }
+    function w(e) {
+      var t = e.stageIndexes,
+        n = e.core.stageManager,
+        o = e.props.sources.length - 1;
+      n.getPreviousSlideIndex = function () {
+        return 0 === t.current ? o : t.current - 1;
+      }, n.getNextSlideIndex = function () {
+        return t.current === o ? 0 : t.current + 1;
+      }, n.updateStageIndexes = 0 === o ? function () {} : 1 === o ? function () {
+        0 === t.current ? (t.next = 1, delete t.previous) : (t.previous = 0, delete t.next);
+      } : function () {
+        t.previous = n.getPreviousSlideIndex(), t.next = n.getNextSlideIndex();
+      }, n.i = o <= 2 ? function () {
+        return !0;
+      } : function (e) {
+        var n = t.current;
+        if (0 === n && e === o || n === o && 0 === e) return !0;
+        var i = n - e;
+        return -1 === i || 0 === i || 1 === i;
+      };
+    }
+    "object" === ("undefined" == typeof window ? "undefined" : y(window)) && ((o = document.createElement("style")).className = s, o.appendChild(document.createTextNode(".fslightbox-absoluted{position:absolute;top:0;left:0}.fslightbox-fade-in{animation:fslightbox-fade-in .3s cubic-bezier(0,0,.7,1)}.fslightbox-fade-out{animation:fslightbox-fade-out .3s ease}.fslightbox-fade-in-strong{animation:fslightbox-fade-in-strong .3s cubic-bezier(0,0,.7,1)}.fslightbox-fade-out-strong{animation:fslightbox-fade-out-strong .3s ease}@keyframes fslightbox-fade-in{from{opacity:.65}to{opacity:1}}@keyframes fslightbox-fade-out{from{opacity:.35}to{opacity:0}}@keyframes fslightbox-fade-in-strong{from{opacity:.3}to{opacity:1}}@keyframes fslightbox-fade-out-strong{from{opacity:1}to{opacity:0}}.fslightbox-cursor-grabbing{cursor:grabbing}.fslightbox-full-dimension{width:100%;height:100%}.fslightbox-open{overflow:hidden;height:100%}.fslightbox-flex-centered{display:flex;justify-content:center;align-items:center}.fslightbox-opacity-0{opacity:0!important}.fslightbox-opacity-1{opacity:1!important}.fslightbox-scrollbarfix{padding-right:17px}.fslightbox-transform-transition{transition:transform .3s}.fslightbox-container::backdrop{display:none}.fslightbox-container{font-family:Arial,sans-serif;position:fixed;top:0;left:0;padding:0;border:0;max-width:none;max-height:none;background:linear-gradient(rgba(30,30,30,.9),#000 1810%);touch-action:pinch-zoom;overflow:hidden;z-index:1000000000;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.fslightbox-container *{box-sizing:border-box}.fslightbox-svg{width:20px;height:20px}.fslightbox-svgp{transition:fill .15s ease;fill:#ddd}.fslightbox-nav{height:45px;width:100%;position:absolute;top:0;left:0}.fslightboxsn{z-index:0;display:flex;align-items:center;margin:14px 0 0 11px;font-size:15px;color:#d7d7d7}.fslightboxsn span{display:inline;vertical-align:middle}.fslightboxsl{display:inline-block!important;margin:0 5px;width:1px;height:12px;transform:rotate(15deg);background:white}.fslightbox-toolbar{position:absolute;z-index:3;right:0;top:0;height:100%;display:flex}.fslightbox-toolbar-button{width:45px;height:100%}.fslightbox-fsx{width:24px;height:24px}.fslightboxb{border:0;background:rgba(35,35,35,.65);cursor:pointer}.fslightboxb:focus{outline:0}.fslightboxb:focus .fslightbox-svgp{fill:#fff}.fslightboxb:hover .fslightbox-svgp{fill:#fff}.fslightbox-slide-btn-container{display:flex;align-items:center;padding:12px 12px 12px 6px;position:absolute;top:50%;cursor:pointer;z-index:3;transform:translateY(-50%)}.fslightbox-slide-btn-container-next{right:0;padding-left:12px;padding-right:3px}@media (min-width:476px){.fslightbox-slide-btn-container{padding:22px 22px 22px 6px}.fslightbox-slide-btn-container-next{padding-right:6px!important;padding-left:22px}}@media (min-width:768px){.fslightbox-slide-btn-container{padding:30px 30px 30px 6px}.fslightbox-slide-btn-container-next{padding-left:30px}.fslightbox-slide-btn{padding:10px}}.fslightbox-slide-btn-container:hover .fslightbox-svgp{fill:#fff}.fslightbox-slide-btn{padding:9px}.fslightbox-slide-btn-container-previous{left:0}@media (max-width:475.99px){.fslightbox-slide-btn-container-previous{padding-left:3px}}.fslightbox-down-event-detector{position:absolute;z-index:1}.fslightbox-slide-swiping-hoverer{z-index:4}.fslightbox-invalid-file-wrapper{font-size:22px;color:#eaebeb;margin:auto}.fslightboxv{object-fit:cover}.fslightboxy{border:0}.fslightboxl{display:block;margin:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:67px;height:67px}.fslightboxl div{box-sizing:border-box;display:block;position:absolute;width:54px;height:54px;margin:6px;border:5px solid;border-color:#999 transparent transparent transparent;border-radius:50%;animation:fslightboxl 1.2s cubic-bezier(.5,0,.5,1) infinite}.fslightboxl div:nth-child(1){animation-delay:-.45s}.fslightboxl div:nth-child(2){animation-delay:-.3s}.fslightboxl div:nth-child(3){animation-delay:-.15s}@keyframes fslightboxl{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.fslightboxs{position:relative;z-index:2;display:block!important;opacity:0}@media (min-width:1200px){.fslightboxsn{margin:15px 0 0 12px;font-size:16px;display:block}.fslightboxsl{margin:0 6px 1px 6px;height:14px}.fslightbox-slide-btn{padding:11px}.fslightbox-svg{width:22px;height:22px}.fslightbox-fsx{width:26px;height:26px}.fslightbox-fso{width:22px;height:22px}.fslightboxl div{width:60px;height:60px;border-width:6px;border-color:#999 transparent transparent transparent;border-radius:50%}}@media (min-width:1600px){.fslightbox-nav{height:50px}.fslightboxsn{display:flex;margin:19px 0 0 16px;font-size:20px}.fslightboxsl{margin:0 7px 1px 7px;height:16px;width:2px;background:#d7d7d7}.fslightbox-toolbar-button{width:50px}.fslightbox-slide-btn{padding:12px}.fslightbox-svg{width:24px;height:24px}.fslightbox-fsx{width:28px;height:28px}.fslightbox-fso{width:24px;height:24px}}")), document.head.appendChild(o));
+    function S(e) {
+      var t,
+        n = e.props,
+        o = 0,
+        i = {};
+      this.getSourceTypeFromLocalStorageByUrl = function (e) {
+        return t[e] ? t[e] : s(e);
+      }, this.handleReceivedSourceTypeForUrl = function (e, n) {
+        if (!1 === i[n] && (o--, "invalid" !== e ? i[n] = e : delete i[n], 0 === o)) {
+          !function (e, t) {
+            for (var n in t) e[n] = t[n];
+          }(t, i);
+          try {
+            localStorage.setItem("fslightbox-types", JSON.stringify(t));
+          } catch (e) {}
+        }
+      };
+      var s = function s(e) {
+        o++, i[e] = !1;
+      };
+      if (n.disableLocalStorage) this.getSourceTypeFromLocalStorageByUrl = function () {}, this.handleReceivedSourceTypeForUrl = function () {};else {
+        try {
+          t = JSON.parse(localStorage.getItem("fslightbox-types"));
+        } catch (e) {}
+        t || (t = {}, this.getSourceTypeFromLocalStorageByUrl = s);
       }
-    },
-    updateStatus: function updateStatus(a, d) {
-      if (b.preloader) {
-        c !== a && b.container.removeClass("mfp-s-" + c), d || "loading" !== a || (d = b.st.tLoading);
-        var e = {
-          status: a,
-          text: d
+    }
+    function L(e, t, n, o) {
+      e.data;
+      var i = e.elements.sources,
+        s = n / o,
+        r = 0;
+      this.adjustSize = function () {
+        if ((r = e.mw / s) < e.mh) return n < e.mw && (r = o), a();
+        r = o > e.mh ? e.mh : o, a();
+      };
+      var a = function a() {
+        i[t].style.width = r * s + "px", i[t].style.height = r + "px";
+      };
+    }
+    function C(e, t) {
+      var n = this,
+        o = e.collections.sourceSizers,
+        i = e.elements.sources,
+        s = e.isl,
+        r = e.props.onSourceLoad,
+        a = e.resolve,
+        c = e.saw;
+      function l(e, n) {
+        o[t] = a(L, [t, e, n]), o[t].adjustSize();
+      }
+      this.b = function (e, o) {
+        i[t].classList.add(x), n.a(), l(e, o), n.b = l;
+      }, this.a = function () {
+        s[t] = !0, c[t].classList.add(m), c[t].removeChild(c[t].firstChild), r && r(e, i[t], t);
+      };
+    }
+    function E(e, t) {
+      var n,
+        o = this,
+        i = e.elements.sources,
+        s = e.props,
+        r = (0, e.resolve)(C, [t]);
+      this.handleImageLoad = function (e) {
+        var t = e.target,
+          n = t.naturalWidth,
+          o = t.naturalHeight;
+        r.b(n, o);
+      }, this.handleVideoLoad = function (e) {
+        var t = e.target,
+          o = t.videoWidth,
+          i = t.videoHeight;
+        n = !0, r.b(o, i);
+      }, this.handleNotMetaDatedVideoLoad = function () {
+        n || o.handleYoutubeLoad();
+      }, this.handleYoutubeLoad = function () {
+        var e = 1920,
+          t = 1080;
+        s.maxYoutubeDimensions && (e = s.maxYoutubeDimensions.width, t = s.maxYoutubeDimensions.height), r.b(e, t);
+      }, this.handleCustomLoad = function () {
+        var e = i[t],
+          n = e.offsetWidth,
+          s = e.offsetHeight;
+        n && s ? r.b(n, s) : setTimeout(o.handleCustomLoad);
+      };
+    }
+    function F(e, t) {
+      var n = e.elements.sources,
+        o = e.props.customAttributes,
+        i = n[t];
+      for (var s in o[t]) {
+        var r = o[t][s];
+        "class" != s ? i.setAttribute(s, r) : i.className += " " + r;
+      }
+    }
+    function A(e, t) {
+      var n = e.collections.sourceLoadHandlers,
+        o = e.elements.sources,
+        i = e.props.sources,
+        s = e.saw;
+      o[t] = document.createElement("img"), o[t].className = "fslightboxs", o[t].src = i[t], o[t].onload = n[t].handleImageLoad, F(e, t), s[t].appendChild(o[t]);
+    }
+    function I(e, t) {
+      var n = e.ap,
+        o = e.collections.sourceLoadHandlers,
+        i = e.elements.sources,
+        s = e.props,
+        r = s.sources,
+        a = (s.videosPosters, e.saw),
+        c = document.createElement("video"),
+        l = document.createElement("source");
+      i[t] = c, c.className = "fslightboxs fslightboxv", c.src = r[t], c.onloadedmetadata = function (e) {
+        return o[t].handleVideoLoad(e);
+      }, c.controls = !0, c.autoplay = n.i(t), F(e, t), l.src = r[t], c.appendChild(l), setTimeout(o[t].handleNotMetaDatedVideoLoad, 3e3), a[t].appendChild(c);
+    }
+    function z(e, t) {
+      var n = e.ap,
+        o = e.collections.sourceLoadHandlers,
+        i = e.elements.sources,
+        s = e.props.sources,
+        r = e.saw,
+        a = s[t],
+        c = a.split("?")[1],
+        l = document.createElement("iframe");
+      i[t] = l, l.className = "fslightboxs fslightboxy", l.src = "https://www.youtube.com/embed/".concat(a.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/)[2], "?").concat(c || "").concat(n.i(t) ? "&mute=1&autoplay=1" : "", "&enablejsapi=1"), l.allowFullscreen = !0, F(e, t), r[t].appendChild(l), o[t].handleYoutubeLoad();
+    }
+    function T(e, t) {
+      var n = e.collections.sourceLoadHandlers,
+        o = e.elements.sources,
+        i = e.props.sources,
+        s = e.saw,
+        r = i[t];
+      o[t] = r, r.classList.add("fslightboxs"), F(e, t), s[t].appendChild(r), n[t].handleCustomLoad();
+    }
+    function N(e, t) {
+      var n = e.elements.sources,
+        o = (e.props.sources, e.saw);
+      n[t] = document.createElement("div"), n[t].className = "".concat(i, "invalid-file-wrapper ").concat(c), n[t].innerHTML = "Invalid source", o[t].appendChild(n[t]), new C(e, t).a();
+    }
+    function P(e) {
+      var t = e.collections,
+        n = t.sourceLoadHandlers,
+        o = t.sourcesRenderFunctions,
+        i = e.core.sourceDisplayFacade,
+        s = e.resolve;
+      this.runActionsForSourceTypeAndIndex = function (t, r) {
+        var a;
+        switch ("invalid" !== t && (n[r] = s(E, [r])), t) {
+          case "image":
+            a = A;
+            break;
+          case "video":
+            a = I;
+            break;
+          case "youtube":
+            a = z;
+            break;
+          case "custom":
+            a = T;
+            break;
+          default:
+            a = N;
+        }
+        o[r] = function () {
+          return a(e, r);
+        }, i.displaySourcesWhichShouldBeDisplayed();
+      };
+    }
+    function k(e, t, n) {
+      var o = e.props,
+        i = o.types,
+        s = o.type,
+        r = o.sources;
+      this.getTypeSetByClientForIndex = function (e) {
+        var t;
+        return i && i[e] ? t = i[e] : s && (t = s), t;
+      }, this.retrieveTypeWithXhrForIndex = function (e) {
+        !function (e, t) {
+          var n = document.createElement("a");
+          n.href = e;
+          var o = n.hostname;
+          if ("www.youtube.com" === o || "youtu.be" === o) return t("youtube");
+          var i = new XMLHttpRequest();
+          i.onreadystatechange = function () {
+            if (4 !== i.readyState) {
+              if (2 === i.readyState) {
+                var e,
+                  n = i.getResponseHeader("content-type");
+                switch (n.slice(0, n.indexOf("/"))) {
+                  case "image":
+                    e = "image";
+                    break;
+                  case "video":
+                    e = "video";
+                    break;
+                  default:
+                    e = "invalid";
+                }
+                i.onreadystatechange = null, i.abort(), t(e);
+              }
+            } else t("invalid");
+          }, i.open("GET", e), i.send();
+        }(r[e], function (o) {
+          t.handleReceivedSourceTypeForUrl(o, r[e]), n.runActionsForSourceTypeAndIndex(o, e);
+        });
+      };
+    }
+    function R(e, t) {
+      var n = e.core.stageManager,
+        o = e.elements.sourceWrappersContainer,
+        i = e.props,
+        s = e.smw,
+        r = 0,
+        l = document.createElement("div");
+      function f(e) {
+        l.style.transform = "translateX(".concat(e + r, "px)"), r = 0;
+      }
+      function p() {
+        return (1 + i.slideDistance) * innerWidth;
+      }
+      l.className = "".concat(d, " ").concat(a, " ").concat(c), l.s = function () {
+        l.style.display = "flex";
+      }, l.h = function () {
+        l.style.display = "none";
+      }, l.a = function () {
+        l.classList.add(u);
+      }, l.d = function () {
+        l.classList.remove(u);
+      }, l.n = function () {
+        l.style.removeProperty("transform");
+      }, l.v = function (e) {
+        return r = e, l;
+      }, l.ne = function () {
+        f(-p());
+      }, l.z = function () {
+        f(0);
+      }, l.p = function () {
+        f(p());
+      }, n.i(t) || l.h(), s[t] = l, o.appendChild(l), function (e, t) {
+        var n = e.saw,
+          o = e.smw,
+          i = document.createElement("div"),
+          s = document.createElement("div");
+        s.className = "fslightboxl";
+        for (var r = 0; r < 3; r++) {
+          var a = document.createElement("div");
+          s.appendChild(a);
+        }
+        i.appendChild(s), o[t].appendChild(i), n[t] = i;
+      }(e, t);
+    }
+    function M(e, t, n) {
+      var o = document.createElementNS("http://www.w3.org/2000/svg", "svg"),
+        s = "".concat(i, "svg");
+      o.setAttributeNS(null, "class", "".concat(s)), o.setAttributeNS(null, "viewBox", t);
+      var r = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      return r.setAttributeNS(null, "class", "".concat(s, "p")), r.setAttributeNS(null, "d", n), o.appendChild(r), e.appendChild(o), o;
+    }
+    function H(e, t) {
+      var n = document.createElement("button");
+      return n.className = "fslightboxb ".concat(i, "toolbar-button ").concat(c), n.title = t, e.appendChild(n), n;
+    }
+    function D(e, t) {
+      var n = document.createElement("div");
+      n.className = "".concat(i, "toolbar"), t.appendChild(n), function (e, t) {
+        if (!e.hfs) {
+          var n = "M4.5 11H3v4h4v-1.5H4.5V11zM3 7h1.5V4.5H7V3H3v4zm10.5 6.5H11V15h4v-4h-1.5v2.5zM11 3v1.5h2.5V7H15V3h-4z",
+            o = H(t);
+          o.title = "Enter fullscreen";
+          var s = M(o, "0 0 18 18", n);
+          e.fso = function () {
+            e.ifs = 1, o.title = "Exit fullscreen", s.classList.add("".concat(i, "fsx")), s.setAttributeNS(null, "viewBox", "0 0 950 1024"), s.firstChild.setAttributeNS(null, "d", "M682 342h128v84h-212v-212h84v128zM598 810v-212h212v84h-128v128h-84zM342 342v-128h84v212h-212v-84h128zM214 682v-84h212v212h-84v-128h-128z");
+          }, e.fsx = function () {
+            e.ifs = 0, o.title = "Enter fullscreen", s.classList.remove("".concat(i, "fsx")), s.setAttributeNS(null, "viewBox", "0 0 18 18"), s.firstChild.setAttributeNS(null, "d", n);
+          }, o.onclick = e.fs.t;
+        }
+      }(e, n), function (e, t) {
+        var n = H(t, "Close");
+        n.onclick = e.core.lightboxCloser.close, M(n, "0 0 24 24", "M 4.7070312 3.2929688 L 3.2929688 4.7070312 L 10.585938 12 L 3.2929688 19.292969 L 4.7070312 20.707031 L 12 13.414062 L 19.292969 20.707031 L 20.707031 19.292969 L 13.414062 12 L 20.707031 4.7070312 L 19.292969 3.2929688 L 12 10.585938 L 4.7070312 3.2929688 z");
+      }(e, n);
+    }
+    function O(e) {
+      var t = e.props.sources,
+        n = e.elements.container,
+        o = document.createElement("div");
+      o.className = "".concat(i, "nav"), n.appendChild(o), D(e, o), t.length > 1 && function (e, t) {
+        var n = e.props.sources,
+          o = (e.stageIndexes, document.createElement("div")),
+          i = document.createElement("span"),
+          s = document.createElement("span"),
+          r = document.createElement("span");
+        o.className = "fslightboxsn", e.sn = function (e) {
+          return i.innerHTML = e;
+        }, s.className = "fslightboxsl", r.innerHTML = n.length, o.appendChild(i), o.appendChild(s), o.appendChild(r), t.appendChild(o);
+      }(e, o);
+    }
+    function j(e, t, n, o) {
+      var i = e.elements.container,
+        s = n.charAt(0).toUpperCase() + n.slice(1),
+        r = document.createElement("div");
+      r.className = "".concat(p, " ").concat(p, "-").concat(n), r.title = "".concat(s, " slide"), r.onclick = t, function (e, t) {
+        var n = document.createElement("button");
+        n.className = "fslightboxb ".concat(f, " ").concat(c), M(n, "0 0 20 20", t), e.appendChild(n);
+      }(r, o), i.appendChild(r);
+    }
+    function W(e) {
+      var t = e.core,
+        n = t.lightboxCloser,
+        o = t.slideChangeFacade,
+        i = e.fs;
+      this.listener = function (e) {
+        switch (e.key) {
+          case "Escape":
+            n.close();
+            break;
+          case "ArrowLeft":
+            o.changeToPrevious();
+            break;
+          case "ArrowRight":
+            o.changeToNext();
+            break;
+          case "F11":
+            e.preventDefault(), i.t();
+        }
+      };
+    }
+    function X(e) {
+      var t = e.elements,
+        n = e.smw,
+        o = e.sourcePointerProps,
+        i = e.stageIndexes;
+      function s(e, t) {
+        n[e].v(o.swipedX)[t]();
+      }
+      this.runActionsForEvent = function (e) {
+        var n, a, c;
+        t.container.contains(t.slideSwipingHoverer) || t.container.appendChild(t.slideSwipingHoverer), n = t.container, a = r, (c = n.classList).contains(a) || c.add(a), o.swipedX = e.screenX - o.downScreenX;
+        var l = i.previous,
+          u = i.next;
+        s(i.current, "z"), void 0 !== l && o.swipedX > 0 ? s(l, "ne") : void 0 !== u && o.swipedX < 0 && s(u, "p");
+      };
+    }
+    function q(e) {
+      var t = e.dss,
+        n = e.props.sources,
+        o = e.resolve,
+        i = e.sourcePointerProps,
+        s = o(X);
+      1 === n.length || t ? this.listener = function () {
+        i.swipedX = 1;
+      } : this.listener = function (e) {
+        i.isPointering && s.runActionsForEvent(e);
+      };
+    }
+    function B(e) {
+      var t = e.core.slideIndexChanger,
+        n = e.smw,
+        o = e.stageIndexes,
+        i = e.sws;
+      function s(e) {
+        var t = n[o.current];
+        t.a(), t[e]();
+      }
+      function r(e, t) {
+        void 0 !== e && (n[e].s(), n[e][t]());
+      }
+      this.runPositiveSwipedXActions = function () {
+        var e = o.previous;
+        if (void 0 === e) s("z");else {
+          s("p");
+          var n = o.next;
+          t.changeTo(e);
+          var a = o.previous;
+          i.d(a), i.b(n), s("z"), r(a, "ne");
+        }
+      }, this.runNegativeSwipedXActions = function () {
+        var e = o.next;
+        if (void 0 === e) s("z");else {
+          s("ne");
+          var n = o.previous;
+          t.changeTo(e);
+          var a = o.next;
+          i.d(a), i.b(n), s("z"), r(a, "p");
+        }
+      };
+    }
+    function V(e, t) {
+      e.contains(t) && e.removeChild(t);
+    }
+    function U(e) {
+      var t = e.core.lightboxCloser,
+        n = e.dss,
+        o = e.elements,
+        i = e.props,
+        s = e.resolve,
+        a = e.sourcePointerProps,
+        c = s(B);
+      this.runNoSwipeActions = function () {
+        V(o.container, o.slideSwipingHoverer), a.isSourceDownEventTarget || i.disableBackgroundClose || t.close(), a.isPointering = !1;
+      }, this.runActions = function () {
+        n || (a.swipedX > 0 ? c.runPositiveSwipedXActions() : c.runNegativeSwipedXActions()), V(o.container, o.slideSwipingHoverer), o.container.classList.remove(r), a.isPointering = !1;
+      };
+    }
+    function _(e) {
+      var t = e.resolve,
+        n = e.sourcePointerProps,
+        o = t(U);
+      this.listener = function () {
+        n.isPointering && (n.swipedX ? o.runActions() : o.runNoSwipeActions());
+      };
+    }
+    function Y(e) {
+      var t = this,
+        n = e.core,
+        o = n.globalEventsController,
+        i = n.scrollbarRecompensor,
+        s = (e.data, e.e),
+        r = e.elements,
+        a = e.fs,
+        c = e.props,
+        u = e.sourcePointerProps,
+        d = e.ud;
+      this.runActions = function () {
+        t.i = 1, r.container.classList.add(b), o.removeListeners(), c.exitFullscreenOnClose && e.ifs && a.x(), setTimeout(function () {
+          t.i = 0, u.isPointering = !1, r.container.classList.remove(b), document.documentElement.classList.remove(l), i.removeRecompense(), d && r.container.close(), document.body.removeChild(r.container), s("onClose"), e.io = 0;
+        }, 270);
+      };
+    }
+    function J(e, t) {
+      var n = e.classList;
+      n.contains(t) && n.remove(t);
+    }
+    function G(e) {
+      var t, n, o, i, s, r, a, c, l;
+      !function (e) {
+        var t = e.ap,
+          n = e.elements.sources,
+          o = e.props,
+          i = o.autoplay,
+          s = o.autoplays;
+        function r(e, o) {
+          if ("play" != o || t.i(e)) {
+            var i = n[e];
+            if (i) {
+              var s = i.tagName;
+              if ("VIDEO" == s) i[o]();else if ("IFRAME" == s) {
+                var r = i.contentWindow;
+                r && r.postMessage('{"event":"command","func":"'.concat(o, 'Video","args":""}'), "*");
+              }
+            }
+          }
+        }
+        t.i = function (e) {
+          return s[e] || i && 0 != s[e];
+        }, t.p = function (e) {
+          r(e, "play");
+        }, t.c = function (e, t) {
+          r(e, "pause"), r(t, "play");
         };
-        y("UpdateStatus", e), a = e.status, d = e.text, b.preloader.html(d), b.preloader.find("a").on("click", function (a) {
-          a.stopImmediatePropagation();
-        }), b.container.addClass("mfp-s-" + a), c = a;
+      }(e), function (e) {
+        e.data;
+        var t = e.fs,
+          n = ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"],
+          o = document.documentElement,
+          i = o.requestFullscreen;
+        function s(e) {
+          for (var t = 0; t < n.length; t++) document[e](n[t], r);
+        }
+        function r() {
+          document.fullscreenElement || document.webkitIsFullScreen || document.mozFullScreen || document.msFullscreenElement ? e.fso() : e.fsx();
+        }
+        t.i = function () {
+          if (i || (i = o.mozRequestFullScreen), i || (i = o.webkitRequestFullscreen), i || (i = o.msRequestFullscreen), !i) return e.hfs = 1, t.o = function () {}, t.x = function () {}, t.t = function () {}, t.l = function () {}, void (t.q = function () {});
+          t.o = function () {
+            e.fso();
+            var t = document.documentElement;
+            t.requestFullscreen ? t.requestFullscreen() : t.mozRequestFullScreen ? t.mozRequestFullScreen() : t.webkitRequestFullscreen ? t.webkitRequestFullscreen() : t.msRequestFullscreen && t.msRequestFullscreen();
+          }, t.x = function () {
+            e.fsx(), document.exitFullscreen ? document.exitFullscreen() : document.mozCancelFullScreen ? document.mozCancelFullScreen() : document.webkitExitFullscreen ? document.webkitExitFullscreen() : document.msExitFullscreen && document.msExitFullscreen();
+          }, t.t = function () {
+            e.ifs ? t.x() : t.o();
+          }, t.l = function () {
+            s("addEventListener");
+          }, t.q = function () {
+            s("removeEventListener");
+          };
+        };
+      }(e), n = (t = e).core, o = n.globalEventsController, i = n.windowResizeActioner, s = t.fs, r = t.resolve, a = r(W), c = r(q), l = r(_), o.attachListeners = function () {
+        document.addEventListener("pointermove", c.listener), document.addEventListener("pointerup", l.listener), addEventListener("resize", i.runActions), document.addEventListener("keydown", a.listener), s.l();
+      }, o.removeListeners = function () {
+        document.removeEventListener("pointermove", c.listener), document.removeEventListener("pointerup", l.listener), removeEventListener("resize", i.runActions), document.removeEventListener("keydown", a.listener), s.q();
+      }, function (e) {
+        var t = e.core.lightboxCloser,
+          n = (0, e.resolve)(Y);
+        t.close = function () {
+          e.io && !n.i && n.runActions();
+        };
+      }(e), function (e) {
+        var t = e.data,
+          n = e.core.scrollbarRecompensor;
+        function o() {
+          document.body.offsetHeight > innerHeight && (document.body.style.marginRight = t.scrollbarWidth + "px");
+        }
+        n.addRecompense = function () {
+          "complete" === document.readyState ? o() : addEventListener("load", function () {
+            o(), n.addRecompense = o;
+          });
+        }, n.removeRecompense = function () {
+          document.body.style.removeProperty("margin-right");
+        };
+      }(e), function (e) {
+        var t = e.core,
+          n = t.slideChangeFacade,
+          o = t.slideIndexChanger,
+          i = t.stageManager;
+        e.props.sources.length > 1 ? (n.changeToPrevious = function () {
+          o.jumpTo(i.getPreviousSlideIndex());
+        }, n.changeToNext = function () {
+          o.jumpTo(i.getNextSlideIndex());
+        }) : (n.changeToPrevious = function () {}, n.changeToNext = function () {});
+      }(e), function (e) {
+        var t = e.ap,
+          n = (e.componentsServices, e.core),
+          o = n.slideIndexChanger,
+          i = n.sourceDisplayFacade,
+          s = n.stageManager,
+          r = e.isl,
+          a = e.saw,
+          c = e.smw,
+          l = e.stageIndexes,
+          u = e.sws;
+        o.changeTo = function (n) {
+          t.c(l.current, n), l.current = n, s.updateStageIndexes(), e.sn(n + 1), i.displaySourcesWhichShouldBeDisplayed();
+        }, o.jumpTo = function (e) {
+          var t = l.previous,
+            n = l.current,
+            i = l.next,
+            d = r[n],
+            f = r[e];
+          o.changeTo(e);
+          for (var p = 0; p < c.length; p++) c[p].d();
+          u.d(n), u.c(), requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              var e = l.previous,
+                o = l.next;
+              function p() {
+                s.i(n) ? n === l.previous ? c[n].ne() : n === l.next && c[n].p() : (c[n].h(), c[n].n());
+              }
+              d && a[n].classList.add(g), f && a[l.current].classList.add(h), u.a(), void 0 !== e && e !== n && c[e].ne(), c[l.current].n(), void 0 !== o && o !== n && c[o].p(), u.b(t), u.b(i), r[n] ? setTimeout(p, 260) : p();
+            });
+          });
+        };
+      }(e), function (e) {
+        var t = e.core.sourcesPointerDown,
+          n = e.elements.sources,
+          o = e.smw,
+          i = e.sourcePointerProps,
+          s = e.stageIndexes;
+        t.listener = function (e) {
+          "VIDEO" !== e.target.tagName && e.preventDefault(), i.isPointering = !0, i.downScreenX = e.screenX, i.swipedX = 0;
+          var t = n[s.current];
+          t && t.contains(e.target) ? i.isSourceDownEventTarget = !0 : i.isSourceDownEventTarget = !1;
+          for (var r = 0; r < o.length; r++) o[r].d();
+        };
+      }(e), function (e) {
+        var t = e.collections.sourcesRenderFunctions,
+          n = e.core.sourceDisplayFacade,
+          o = e.loc,
+          i = e.stageIndexes;
+        function s(e) {
+          t[e] && (t[e](), delete t[e]);
+        }
+        n.displaySourcesWhichShouldBeDisplayed = function () {
+          if (o) s(i.current);else for (var e in i) s(i[e]);
+        };
+      }(e), function (e) {
+        var t = e.core.stageManager,
+          n = e.isl,
+          o = e.saw,
+          i = e.smw,
+          s = e.stageIndexes,
+          r = e.sws;
+        r.a = function () {
+          for (var e in s) i[s[e]].s();
+        }, r.b = function (e) {
+          void 0 === e || t.i(e) || (i[e].h(), i[e].n());
+        }, r.c = function () {
+          for (var e in s) r.d(s[e]);
+        }, r.d = function (e) {
+          if (n[e]) {
+            var t = o[e];
+            J(t, m), J(t, h), J(t, g);
+          }
+        };
+      }(e), function (e) {
+        var t = e.collections.sourceSizers,
+          n = e.core.windowResizeActioner,
+          o = (e.data, e.props.sourceMargin),
+          i = e.smw,
+          s = e.stageIndexes,
+          r = 1 - 2 * o;
+        n.runActions = function () {
+          innerWidth > 992 ? e.mw = r * innerWidth : e.mw = innerWidth, e.mh = r * innerHeight;
+          for (var n = 0; n < i.length; n++) i[n].d(), t[n] && t[n].adjustSize();
+          var o = s.previous,
+            a = s.next;
+          void 0 !== o && i[o].ne(), void 0 !== a && i[a].p();
+        };
+      }(e);
+    }
+    function $(e) {
+      var t = e.ap,
+        n = (e.componentsServices, e.core),
+        o = n.globalEventsController,
+        s = n.scrollbarRecompensor,
+        r = n.sourceDisplayFacade,
+        c = n.stageManager,
+        u = n.windowResizeActioner,
+        f = e.data,
+        p = e.e,
+        h = e.elements,
+        g = (e.props, e.stageIndexes),
+        b = e.sws,
+        v = 0;
+      function x() {
+        var t,
+          n,
+          o = e.props,
+          s = o.autoplay,
+          r = o.autoplays;
+        v = !0, function (e) {
+          var t = e.props,
+            n = t.autoplays;
+          e.c = t.sources.length;
+          for (var o = 0; o < e.c; o++) "false" === n[o] && (n[o] = 0), "" === n[o] && (n[o] = 1);
+          e.dss = t.disableSlideSwiping, e.loc = t.loadOnlyCurrentSource, e.ud = t.useDialog && "function" == typeof HTMLDialogElement;
+        }(e), f.scrollbarWidth = function () {
+          var e = document.createElement("div"),
+            t = e.style,
+            n = document.createElement("div");
+          t.visibility = "hidden", t.width = "100px", t.msOverflowStyle = "scrollbar", t.overflow = "scroll", n.style.width = "100%", document.body.appendChild(e);
+          var o = e.offsetWidth;
+          e.appendChild(n);
+          var i = n.offsetWidth;
+          return document.body.removeChild(e), o - i;
+        }(), (s || r.length > 0) && (e.loc = 1), G(e), e.fs.i(), h.container = document.createElement(e.ud ? "dialog" : "div"), h.container.className = "".concat(i, "container ").concat(a, " ").concat(m), h.container.setAttribute("tabindex", "0"), function (e) {
+          var t = e.elements;
+          t.slideSwipingHoverer = document.createElement("div"), t.slideSwipingHoverer.className = "".concat(i, "slide-swiping-hoverer ").concat(a, " ").concat(d);
+        }(e), O(e), function (e) {
+          var t = e.core.sourcesPointerDown,
+            n = e.elements,
+            o = e.props.sources,
+            i = document.createElement("div");
+          i.className = "".concat(d, " ").concat(a), n.container.appendChild(i), i.addEventListener("pointerdown", t.listener), n.sourceWrappersContainer = i;
+          for (var s = 0; s < o.length; s++) R(e, s);
+        }(e), e.props.sources.length > 1 && (n = (t = e).core.slideChangeFacade, j(t, n.changeToPrevious, "previous", "M18.271,9.212H3.615l4.184-4.184c0.306-0.306,0.306-0.801,0-1.107c-0.306-0.306-0.801-0.306-1.107,0L1.21,9.403C1.194,9.417,1.174,9.421,1.158,9.437c-0.181,0.181-0.242,0.425-0.209,0.66c0.005,0.038,0.012,0.071,0.022,0.109c0.028,0.098,0.075,0.188,0.142,0.271c0.021,0.026,0.021,0.061,0.045,0.085c0.015,0.016,0.034,0.02,0.05,0.033l5.484,5.483c0.306,0.307,0.801,0.307,1.107,0c0.306-0.305,0.306-0.801,0-1.105l-4.184-4.185h14.656c0.436,0,0.788-0.353,0.788-0.788S18.707,9.212,18.271,9.212z"), j(t, n.changeToNext, "next", "M1.729,9.212h14.656l-4.184-4.184c-0.307-0.306-0.307-0.801,0-1.107c0.305-0.306,0.801-0.306,1.106,0l5.481,5.482c0.018,0.014,0.037,0.019,0.053,0.034c0.181,0.181,0.242,0.425,0.209,0.66c-0.004,0.038-0.012,0.071-0.021,0.109c-0.028,0.098-0.075,0.188-0.143,0.271c-0.021,0.026-0.021,0.061-0.045,0.085c-0.015,0.016-0.034,0.02-0.051,0.033l-5.483,5.483c-0.306,0.307-0.802,0.307-1.106,0c-0.307-0.305-0.307-0.801,0-1.105l4.184-4.185H1.729c-0.436,0-0.788-0.353-0.788-0.788S1.293,9.212,1.729,9.212z")), function (e) {
+          for (var t = e.props.sources, n = e.resolve, o = n(S), i = n(P), s = n(k, [o, i]), r = 0; r < t.length; r++) if ("string" == typeof t[r]) {
+            var a = s.getTypeSetByClientForIndex(r);
+            if (a) i.runActionsForSourceTypeAndIndex(a, r);else {
+              var c = o.getSourceTypeFromLocalStorageByUrl(t[r]);
+              c ? i.runActionsForSourceTypeAndIndex(c, r) : s.retrieveTypeWithXhrForIndex(r);
+            }
+          } else i.runActionsForSourceTypeAndIndex("custom", r);
+        }(e), p("onInit");
       }
-    },
-    _checkIfClose: function _checkIfClose(c) {
-      if (!a(c).hasClass(s)) {
-        var d = b.st.closeOnContentClick,
-          e = b.st.closeOnBgClick;
-        if (d && e) return !0;
-        if (!b.content || a(c).hasClass("mfp-close") || b.preloader && c === b.preloader[0]) return !0;
-        if (c === b.content[0] || a.contains(b.content[0], c)) {
-          if (d) return !0;
-        } else if (e && a.contains(document, c)) return !0;
+      e.open = function () {
+        var n = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 0;
+        e.io = 1;
+        var i = g.previous,
+          a = g.current,
+          d = g.next;
+        g.current = n, v || w(e), c.updateStageIndexes(), v ? (b.c(), b.a(), b.b(i), b.b(a), b.b(d), p("onShow")) : x(), r.displaySourcesWhichShouldBeDisplayed(), e.sn(n + 1), document.body.appendChild(h.container), e.ud && h.container.showModal(), h.container.focus(), document.documentElement.classList.add(l), s.addRecompense(), o.attachListeners(), u.runActions(), e.smw[n].n(), t.p(n), p("onOpen");
+      };
+    }
+    function K(e, t, n) {
+      return (K = Q() ? Reflect.construct.bind() : function (e, t, n) {
+        var o = [null];
+        o.push.apply(o, t);
+        var i = new (Function.bind.apply(e, o))();
+        return n && Z(i, n.prototype), i;
+      }).apply(null, arguments);
+    }
+    function Q() {
+      if ("undefined" == typeof Reflect || !Reflect.construct) return !1;
+      if (Reflect.construct.sham) return !1;
+      if ("function" == typeof Proxy) return !0;
+      try {
+        return Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})), !0;
+      } catch (e) {
         return !1;
       }
-    },
-    _addClassToMFP: function _addClassToMFP(a) {
-      b.bgOverlay.addClass(a), b.wrap.addClass(a);
-    },
-    _removeClassFromMFP: function _removeClassFromMFP(a) {
-      this.bgOverlay.removeClass(a), b.wrap.removeClass(a);
-    },
-    _hasScrollBar: function _hasScrollBar(a) {
-      return (b.isIE7 ? d.height() : document.body.scrollHeight) > (a || v.height());
-    },
-    _setFocus: function _setFocus() {
-      (b.st.focus ? b.content.find(b.st.focus).eq(0) : b.wrap).focus();
-    },
-    _onFocusIn: function _onFocusIn(c) {
-      return c.target === b.wrap[0] || a.contains(b.wrap[0], c.target) ? void 0 : (b._setFocus(), !1);
-    },
-    _parseMarkup: function _parseMarkup(b, c, d) {
-      var e;
-      d.data && (c = a.extend(d.data, c)), y(l, [b, c, d]), a.each(c, function (c, d) {
-        if (void 0 === d || d === !1) return !0;
-        if (e = c.split("_"), e.length > 1) {
-          var f = b.find(p + "-" + e[0]);
-          if (f.length > 0) {
-            var g = e[1];
-            "replaceWith" === g ? f[0] !== d[0] && f.replaceWith(d) : "img" === g ? f.is("img") ? f.attr("src", d) : f.replaceWith(a("<img>").attr("src", d).attr("class", f.attr("class"))) : f.attr(e[1], d);
+    }
+    function Z(e, t) {
+      return (Z = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (e, t) {
+        return e.__proto__ = t, e;
+      })(e, t);
+    }
+    function ee(e) {
+      return function (e) {
+        if (Array.isArray(e)) return te(e);
+      }(e) || function (e) {
+        if ("undefined" != typeof Symbol && null != e[Symbol.iterator] || null != e["@@iterator"]) return Array.from(e);
+      }(e) || function (e, t) {
+        if (!e) return;
+        if ("string" == typeof e) return te(e, t);
+        var n = Object.prototype.toString.call(e).slice(8, -1);
+        "Object" === n && e.constructor && (n = e.constructor.name);
+        if ("Map" === n || "Set" === n) return Array.from(e);
+        if ("Arguments" === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return te(e, t);
+      }(e) || function () {
+        throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+      }();
+    }
+    function te(e, t) {
+      (null == t || t > e.length) && (t = e.length);
+      for (var n = 0, o = new Array(t); n < t; n++) o[n] = e[n];
+      return o;
+    }
+    function ne() {
+      for (var e = document.getElementsByTagName("a"), t = function t(_t) {
+          if (!e[_t].hasAttribute("data-fslightbox")) return "continue";
+          var n = e[_t].hasAttribute("data-href") ? e[_t].getAttribute("data-href") : e[_t].getAttribute("href");
+          if (!n) return console.warn('The "data-fslightbox" attribute was set without the "href" attribute.'), "continue";
+          var o = e[_t].getAttribute("data-fslightbox");
+          fsLightboxInstances[o] || (fsLightboxInstances[o] = new FsLightbox());
+          var i = null;
+          "#" === n.charAt(0) ? ((i = document.getElementById(n.substring(1))).parentElement.removeChild(i), i.removeAttribute("id")) : i = n, fsLightboxInstances[o].props.sources.push(i), fsLightboxInstances[o].elements.a.push(e[_t]);
+          var s = fsLightboxInstances[o].props.sources.length - 1;
+          e[_t].onclick = function (e) {
+            e.preventDefault(), fsLightboxInstances[o].open(s);
+          }, d("types", "data-type"), d("autoplays", "data-autoplay");
+          for (var r = ["href", "data-fslightbox", "data-href", "data-type", "data-autoplay"], a = e[_t].attributes, c = fsLightboxInstances[o].props.customAttributes, l = 0; l < a.length; l++) if (-1 === r.indexOf(a[l].name) && "data-" === a[l].name.substr(0, 5)) {
+            c[s] || (c[s] = {});
+            var u = a[l].name.substr(5);
+            c[s][u] = a[l].value;
           }
-        } else b.find(p + "-" + c).html(d);
-      });
-    },
-    _getScrollbarSize: function _getScrollbarSize() {
-      if (void 0 === b.scrollbarSize) {
-        var a = document.createElement("div");
-        a.style.cssText = "width: 99px; height: 99px; overflow: scroll; position: absolute; top: -9999px;", document.body.appendChild(a), b.scrollbarSize = a.offsetWidth - a.clientWidth, document.body.removeChild(a);
-      }
-      return b.scrollbarSize;
-    }
-  }, a.magnificPopup = {
-    instance: null,
-    proto: t.prototype,
-    modules: [],
-    open: function open(b, c) {
-      return A(), b = b ? a.extend(!0, {}, b) : {}, b.isObj = !0, b.index = c || 0, this.instance.open(b);
-    },
-    close: function close() {
-      return a.magnificPopup.instance && a.magnificPopup.instance.close();
-    },
-    registerModule: function registerModule(b, c) {
-      c.options && (a.magnificPopup.defaults[b] = c.options), a.extend(this.proto, c.proto), this.modules.push(b);
-    },
-    defaults: {
-      disableOn: 0,
-      key: null,
-      midClick: !1,
-      mainClass: "",
-      preloader: !0,
-      focus: "",
-      closeOnContentClick: !1,
-      closeOnBgClick: !0,
-      closeBtnInside: !0,
-      showCloseBtn: !0,
-      enableEscapeKey: !0,
-      modal: !1,
-      alignTop: !1,
-      removalDelay: 0,
-      prependTo: null,
-      fixedContentPos: "auto",
-      fixedBgPos: "auto",
-      overflowY: "auto",
-      closeMarkup: '<button title="%title%" type="button" class="mfp-close">&#215;</button>',
-      tClose: "Close (Esc)",
-      tLoading: "Loading...",
-      autoFocusLast: !0
-    }
-  }, a.fn.magnificPopup = function (c) {
-    A();
-    var d = a(this);
-    if ("string" == typeof c) {
-      if ("open" === c) {
-        var e,
-          f = u ? d.data("magnificPopup") : d[0].magnificPopup,
-          g = parseInt(arguments[1], 10) || 0;
-        f.items ? e = f.items[g] : (e = d, f.delegate && (e = e.find(f.delegate)), e = e.eq(g)), b._openClick({
-          mfpEl: e
-        }, d, f);
-      } else b.isOpen && b[c].apply(b, Array.prototype.slice.call(arguments, 1));
-    } else c = a.extend(!0, {}, c), u ? d.data("magnificPopup", c) : d[0].magnificPopup = c, b.addGroup(d, c);
-    return d;
-  };
-  var C,
-    D,
-    E,
-    F = "inline",
-    G = function G() {
-      E && (D.after(E.addClass(C)).detach(), E = null);
-    };
-  a.magnificPopup.registerModule(F, {
-    options: {
-      hiddenClass: "hide",
-      markup: "",
-      tNotFound: "Content not found"
-    },
-    proto: {
-      initInline: function initInline() {
-        b.types.push(F), w(h + "." + F, function () {
-          G();
-        });
-      },
-      getInline: function getInline(c, d) {
-        if (G(), c.src) {
-          var e = b.st.inline,
-            f = a(c.src);
-          if (f.length) {
-            var g = f[0].parentNode;
-            g && g.tagName && (D || (C = e.hiddenClass, D = x(C), C = "mfp-" + C), E = f.after(D).detach().removeClass(C)), b.updateStatus("ready");
-          } else b.updateStatus("error", e.tNotFound), f = a("<div>");
-          return c.inlineElement = f, f;
-        }
-        return b.updateStatus("ready"), b._parseMarkup(d, {}, c), d;
-      }
-    }
-  });
-  var H,
-    I = "ajax",
-    J = function J() {
-      H && a(document.body).removeClass(H);
-    },
-    K = function K() {
-      J(), b.req && b.req.abort();
-    };
-  a.magnificPopup.registerModule(I, {
-    options: {
-      settings: null,
-      cursor: "mfp-ajax-cur",
-      tError: '<a href="%url%">The content</a> could not be loaded.'
-    },
-    proto: {
-      initAjax: function initAjax() {
-        b.types.push(I), H = b.st.ajax.cursor, w(h + "." + I, K), w("BeforeChange." + I, K);
-      },
-      getAjax: function getAjax(c) {
-        H && a(document.body).addClass(H), b.updateStatus("loading");
-        var d = a.extend({
-          url: c.src,
-          success: function success(d, e, f) {
-            var g = {
-              data: d,
-              xhr: f
-            };
-            y("ParseAjax", g), b.appendContent(a(g.data), I), c.finished = !0, J(), b._setFocus(), setTimeout(function () {
-              b.wrap.addClass(q);
-            }, 16), b.updateStatus("ready"), y("AjaxContentAdded");
-          },
-          error: function error() {
-            J(), c.finished = c.loadError = !0, b.updateStatus("error", b.st.ajax.tError.replace("%url%", c.src));
+          function d(n, i) {
+            e[_t].hasAttribute(i) && (fsLightboxInstances[o].props[n][s] = e[_t].getAttribute(i));
           }
-        }, b.st.ajax.settings);
-        return b.req = a.ajax(d), "";
-      }
+        }, n = 0; n < e.length; n++) t(n);
+      var o = Object.keys(fsLightboxInstances);
+      window.fsLightbox = fsLightboxInstances[o[o.length - 1]];
     }
-  });
-  var L,
-    M = function M(c) {
-      if (c.data && void 0 !== c.data.title) return c.data.title;
-      var d = b.st.image.titleSrc;
-      if (d) {
-        if (a.isFunction(d)) return d.call(b, c);
-        if (c.el) return c.el.attr(d) || "";
+    window.FsLightbox = function () {
+      var e = this;
+      this.props = {
+        sources: [],
+        customAttributes: [],
+        autoplays: [],
+        types: [],
+        exitFullscreenOnClose: 1,
+        sourceMargin: .05,
+        slideDistance: .3
+      }, this.data = {
+        isFullscreenOpen: !1,
+        scrollbarWidth: 0
+      }, this.isl = [], this.sourcePointerProps = {
+        downScreenX: null,
+        isPointering: !1,
+        isSourceDownEventTarget: !1,
+        swipedX: 0
+      }, this.stageIndexes = {}, this.elements = {
+        a: [],
+        container: null,
+        slideSwipingHoverer: null,
+        sourceWrappersContainer: null,
+        sources: []
+      }, this.saw = [], this.smw = [], this.sn = function () {}, this.resolve = function (t) {
+        var n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [];
+        return n.unshift(e), K(t, ee(n));
+      }, this.collections = {
+        sourceLoadHandlers: [],
+        sourcesRenderFunctions: [],
+        sourceSizers: []
+      }, this.core = {
+        globalEventsController: {},
+        lightboxCloser: {},
+        lightboxUpdater: {},
+        scrollbarRecompensor: {},
+        slideChangeFacade: {},
+        slideIndexChanger: {},
+        sourcesPointerDown: {},
+        sourceDisplayFacade: {},
+        stageManager: {},
+        windowResizeActioner: {}
+      }, this.ap = {}, this.fs = {}, this.sws = {}, this.e = function (t) {
+        e.props[t] && e.props[t](e);
+      }, $(this), this.close = function () {
+        e.core.lightboxCloser.close && e.core.lightboxCloser.close();
+      };
+    }, window.fsLightboxInstances = {}, ne(), window.refreshFsLightbox = function () {
+      for (var e in fsLightboxInstances) {
+        var t = fsLightboxInstances[e].props;
+        fsLightboxInstances[e] = new FsLightbox(), fsLightboxInstances[e].props = t, fsLightboxInstances[e].props.sources = [], fsLightboxInstances[e].elements.a = [];
       }
-      return "";
+      ne();
     };
-  a.magnificPopup.registerModule("image", {
-    options: {
-      markup: '<div class="mfp-figure"><div class="mfp-close"></div><figure><div class="mfp-img"></div><figcaption><div class="mfp-bottom-bar"><div class="mfp-title"></div><div class="mfp-counter"></div></div></figcaption></figure></div>',
-      cursor: "mfp-zoom-out-cur",
-      titleSrc: "title",
-      verticalFit: !0,
-      tError: '<a href="%url%">The image</a> could not be loaded.'
-    },
-    proto: {
-      initImage: function initImage() {
-        var c = b.st.image,
-          d = ".image";
-        b.types.push("image"), w(m + d, function () {
-          "image" === b.currItem.type && c.cursor && a(document.body).addClass(c.cursor);
-        }), w(h + d, function () {
-          c.cursor && a(document.body).removeClass(c.cursor), v.off("resize" + p);
-        }), w("Resize" + d, b.resizeImage), b.isLowIE && w("AfterChange", b.resizeImage);
-      },
-      resizeImage: function resizeImage() {
-        var a = b.currItem;
-        if (a && a.img && b.st.image.verticalFit) {
-          var c = 0;
-          b.isLowIE && (c = parseInt(a.img.css("padding-top"), 10) + parseInt(a.img.css("padding-bottom"), 10)), a.img.css("max-height", b.wH - c);
-        }
-      },
-      _onImageHasSize: function _onImageHasSize(a) {
-        a.img && (a.hasSize = !0, L && clearInterval(L), a.isCheckingImgSize = !1, y("ImageHasSize", a), a.imgHidden && (b.content && b.content.removeClass("mfp-loading"), a.imgHidden = !1));
-      },
-      findImageSize: function findImageSize(a) {
-        var c = 0,
-          d = a.img[0],
-          e = function e(f) {
-            L && clearInterval(L), L = setInterval(function () {
-              return d.naturalWidth > 0 ? void b._onImageHasSize(a) : (c > 200 && clearInterval(L), c++, void (3 === c ? e(10) : 40 === c ? e(50) : 100 === c && e(500)));
-            }, f);
-          };
-        e(1);
-      },
-      getImage: function getImage(c, d) {
-        var e = 0,
-          f = function f() {
-            c && (c.img[0].complete ? (c.img.off(".mfploader"), c === b.currItem && (b._onImageHasSize(c), b.updateStatus("ready")), c.hasSize = !0, c.loaded = !0, y("ImageLoadComplete")) : (e++, 200 > e ? setTimeout(f, 100) : g()));
-          },
-          g = function g() {
-            c && (c.img.off(".mfploader"), c === b.currItem && (b._onImageHasSize(c), b.updateStatus("error", h.tError.replace("%url%", c.src))), c.hasSize = !0, c.loaded = !0, c.loadError = !0);
-          },
-          h = b.st.image,
-          i = d.find(".mfp-img");
-        if (i.length) {
-          var j = document.createElement("img");
-          j.className = "mfp-img", c.el && c.el.find("img").length && (j.alt = c.el.find("img").attr("alt")), c.img = a(j).on("load.mfploader", f).on("error.mfploader", g), j.src = c.src, i.is("img") && (c.img = c.img.clone()), j = c.img[0], j.naturalWidth > 0 ? c.hasSize = !0 : j.width || (c.hasSize = !1);
-        }
-        return b._parseMarkup(d, {
-          title: M(c),
-          img_replaceWith: c.img
-        }, c), b.resizeImage(), c.hasSize ? (L && clearInterval(L), c.loadError ? (d.addClass("mfp-loading"), b.updateStatus("error", h.tError.replace("%url%", c.src))) : (d.removeClass("mfp-loading"), b.updateStatus("ready")), d) : (b.updateStatus("loading"), c.loading = !0, c.hasSize || (c.imgHidden = !0, d.addClass("mfp-loading"), b.findImageSize(c)), d);
-      }
-    }
-  });
-  var N,
-    O = function O() {
-      return void 0 === N && (N = void 0 !== document.createElement("p").style.MozTransform), N;
-    };
-  a.magnificPopup.registerModule("zoom", {
-    options: {
-      enabled: !1,
-      easing: "ease-in-out",
-      duration: 300,
-      opener: function opener(a) {
-        return a.is("img") ? a : a.find("img");
-      }
-    },
-    proto: {
-      initZoom: function initZoom() {
-        var a,
-          c = b.st.zoom,
-          d = ".zoom";
-        if (c.enabled && b.supportsTransition) {
-          var e,
-            f,
-            g = c.duration,
-            j = function j(a) {
-              var b = a.clone().removeAttr("style").removeAttr("class").addClass("mfp-animated-image"),
-                d = "all " + c.duration / 1e3 + "s " + c.easing,
-                e = {
-                  position: "fixed",
-                  zIndex: 9999,
-                  left: 0,
-                  top: 0,
-                  "-webkit-backface-visibility": "hidden"
-                },
-                f = "transition";
-              return e["-webkit-" + f] = e["-moz-" + f] = e["-o-" + f] = e[f] = d, b.css(e), b;
-            },
-            k = function k() {
-              b.content.css("visibility", "visible");
-            };
-          w("BuildControls" + d, function () {
-            if (b._allowZoom()) {
-              if (clearTimeout(e), b.content.css("visibility", "hidden"), a = b._getItemToZoom(), !a) return void k();
-              f = j(a), f.css(b._getOffset()), b.wrap.append(f), e = setTimeout(function () {
-                f.css(b._getOffset(!0)), e = setTimeout(function () {
-                  k(), setTimeout(function () {
-                    f.remove(), a = f = null, y("ZoomAnimationEnded");
-                  }, 16);
-                }, g);
-              }, 16);
-            }
-          }), w(i + d, function () {
-            if (b._allowZoom()) {
-              if (clearTimeout(e), b.st.removalDelay = g, !a) {
-                if (a = b._getItemToZoom(), !a) return;
-                f = j(a);
-              }
-              f.css(b._getOffset(!0)), b.wrap.append(f), b.content.css("visibility", "hidden"), setTimeout(function () {
-                f.css(b._getOffset());
-              }, 16);
-            }
-          }), w(h + d, function () {
-            b._allowZoom() && (k(), f && f.remove(), a = null);
-          });
-        }
-      },
-      _allowZoom: function _allowZoom() {
-        return "image" === b.currItem.type;
-      },
-      _getItemToZoom: function _getItemToZoom() {
-        return b.currItem.hasSize ? b.currItem.img : !1;
-      },
-      _getOffset: function _getOffset(c) {
-        var d;
-        d = c ? b.currItem.img : b.st.zoom.opener(b.currItem.el || b.currItem);
-        var e = d.offset(),
-          f = parseInt(d.css("padding-top"), 10),
-          g = parseInt(d.css("padding-bottom"), 10);
-        e.top -= a(window).scrollTop() - f;
-        var h = {
-          width: d.width(),
-          height: (u ? d.innerHeight() : d[0].offsetHeight) - g - f
-        };
-        return O() ? h["-moz-transform"] = h.transform = "translate(" + e.left + "px," + e.top + "px)" : (h.left = e.left, h.top = e.top), h;
-      }
-    }
-  });
-  var P = "iframe",
-    Q = "//about:blank",
-    R = function R(a) {
-      if (b.currTemplate[P]) {
-        var c = b.currTemplate[P].find("iframe");
-        c.length && (a || (c[0].src = Q), b.isIE8 && c.css("display", a ? "block" : "none"));
-      }
-    };
-  a.magnificPopup.registerModule(P, {
-    options: {
-      markup: '<div class="mfp-iframe-scaler"><div class="mfp-close"></div><iframe class="mfp-iframe" src="//about:blank" frameborder="0" allowfullscreen></iframe></div>',
-      srcAction: "iframe_src",
-      patterns: {
-        youtube: {
-          index: "youtube.com",
-          id: "v=",
-          src: "//www.youtube.com/embed/%id%?autoplay=1"
-        },
-        vimeo: {
-          index: "vimeo.com/",
-          id: "/",
-          src: "//player.vimeo.com/video/%id%?autoplay=1"
-        },
-        gmaps: {
-          index: "//maps.google.",
-          src: "%id%&output=embed"
-        }
-      }
-    },
-    proto: {
-      initIframe: function initIframe() {
-        b.types.push(P), w("BeforeChange", function (a, b, c) {
-          b !== c && (b === P ? R() : c === P && R(!0));
-        }), w(h + "." + P, function () {
-          R();
-        });
-      },
-      getIframe: function getIframe(c, d) {
-        var e = c.src,
-          f = b.st.iframe;
-        a.each(f.patterns, function () {
-          return e.indexOf(this.index) > -1 ? (this.id && (e = "string" == typeof this.id ? e.substr(e.lastIndexOf(this.id) + this.id.length, e.length) : this.id.call(this, e)), e = this.src.replace("%id%", e), !1) : void 0;
-        });
-        var g = {};
-        return f.srcAction && (g[f.srcAction] = e), b._parseMarkup(d, g, c), b.updateStatus("ready"), d;
-      }
-    }
-  });
-  var S = function S(a) {
-      var c = b.items.length;
-      return a > c - 1 ? a - c : 0 > a ? c + a : a;
-    },
-    T = function T(a, b, c) {
-      return a.replace(/%curr%/gi, b + 1).replace(/%total%/gi, c);
-    };
-  a.magnificPopup.registerModule("gallery", {
-    options: {
-      enabled: !1,
-      arrowMarkup: '<button title="%title%" type="button" class="mfp-arrow mfp-arrow-%dir%"></button>',
-      preload: [0, 2],
-      navigateByImgClick: !0,
-      arrows: !0,
-      tPrev: "Previous (Left arrow key)",
-      tNext: "Next (Right arrow key)",
-      tCounter: "%curr% of %total%"
-    },
-    proto: {
-      initGallery: function initGallery() {
-        var c = b.st.gallery,
-          e = ".mfp-gallery";
-        return b.direction = !0, c && c.enabled ? (f += " mfp-gallery", w(m + e, function () {
-          c.navigateByImgClick && b.wrap.on("click" + e, ".mfp-img", function () {
-            return b.items.length > 1 ? (b.next(), !1) : void 0;
-          }), d.on("keydown" + e, function (a) {
-            37 === a.keyCode ? b.prev() : 39 === a.keyCode && b.next();
-          });
-        }), w("UpdateStatus" + e, function (a, c) {
-          c.text && (c.text = T(c.text, b.currItem.index, b.items.length));
-        }), w(l + e, function (a, d, e, f) {
-          var g = b.items.length;
-          e.counter = g > 1 ? T(c.tCounter, f.index, g) : "";
-        }), w("BuildControls" + e, function () {
-          if (b.items.length > 1 && c.arrows && !b.arrowLeft) {
-            var d = c.arrowMarkup,
-              e = b.arrowLeft = a(d.replace(/%title%/gi, c.tPrev).replace(/%dir%/gi, "left")).addClass(s),
-              f = b.arrowRight = a(d.replace(/%title%/gi, c.tNext).replace(/%dir%/gi, "right")).addClass(s);
-            e.click(function () {
-              b.prev();
-            }), f.click(function () {
-              b.next();
-            }), b.container.append(e.add(f));
-          }
-        }), w(n + e, function () {
-          b._preloadTimeout && clearTimeout(b._preloadTimeout), b._preloadTimeout = setTimeout(function () {
-            b.preloadNearbyImages(), b._preloadTimeout = null;
-          }, 16);
-        }), void w(h + e, function () {
-          d.off(e), b.wrap.off("click" + e), b.arrowRight = b.arrowLeft = null;
-        })) : !1;
-      },
-      next: function next() {
-        b.direction = !0, b.index = S(b.index + 1), b.updateItemHTML();
-      },
-      prev: function prev() {
-        b.direction = !1, b.index = S(b.index - 1), b.updateItemHTML();
-      },
-      goTo: function goTo(a) {
-        b.direction = a >= b.index, b.index = a, b.updateItemHTML();
-      },
-      preloadNearbyImages: function preloadNearbyImages() {
-        var a,
-          c = b.st.gallery.preload,
-          d = Math.min(c[0], b.items.length),
-          e = Math.min(c[1], b.items.length);
-        for (a = 1; a <= (b.direction ? e : d); a++) b._preloadItem(b.index + a);
-        for (a = 1; a <= (b.direction ? d : e); a++) b._preloadItem(b.index - a);
-      },
-      _preloadItem: function _preloadItem(c) {
-        if (c = S(c), !b.items[c].preloaded) {
-          var d = b.items[c];
-          d.parsed || (d = b.parseEl(c)), y("LazyLoad", d), "image" === d.type && (d.img = a('<img class="mfp-img" />').on("load.mfploader", function () {
-            d.hasSize = !0;
-          }).on("error.mfploader", function () {
-            d.hasSize = !0, d.loadError = !0, y("LazyLoadError", d);
-          }).attr("src", d.src)), d.preloaded = !0;
-        }
-      }
-    }
-  });
-  var U = "retina";
-  a.magnificPopup.registerModule(U, {
-    options: {
-      replaceSrc: function replaceSrc(a) {
-        return a.src.replace(/\.\w+$/, function (a) {
-          return "@2x" + a;
-        });
-      },
-      ratio: 1
-    },
-    proto: {
-      initRetina: function initRetina() {
-        if (window.devicePixelRatio > 1) {
-          var a = b.st.retina,
-            c = a.ratio;
-          c = isNaN(c) ? c() : c, c > 1 && (w("ImageHasSize." + U, function (a, b) {
-            b.img.css({
-              "max-width": b.img[0].naturalWidth / c,
-              width: "100%"
-            });
-          }), w("ElementParse." + U, function (b, d) {
-            d.src = a.replaceSrc(d, c);
-          }));
-        }
-      }
-    }
-  }), A();
+  }]);
 });
 "use strict";
 
@@ -16590,91 +16813,30 @@ $(document).on("af_complete", function (e, response) {
   response.form.parents(".uk-modal").find(".uk-modal-close").click();
 });
 
-/* Лайтбокс */
-$('a[href$=".jpg"], a[href$=".jpeg"], a[href$=".JPG"], a[href$=".png"], a[href$=".gif"]').not('[target="_blank"]').magnificPopup({
-  type: "image",
-  gallery: {
-    enabled: true
-  }
-});
-$(document).on("click", ".comment-image", function () {
-  $.magnificPopup.open({
-    items: {
-      src: $(this).attr("href")
-    },
-    type: "image"
+/* fslightbox: изображения в комментариях и ссылки-картинки без target="_blank" */
+function initFsLightbox() {
+  var added = false;
+  document.querySelectorAll(".comment-image").forEach(function (link) {
+    if (!link.hasAttribute("data-fslightbox")) {
+      link.setAttribute("data-fslightbox", "comments");
+      added = true;
+    }
   });
-  return false;
-});
-$(".js-popup-map").magnificPopup({
-  disableOn: 700,
-  type: "iframe",
-  mainClass: "mfp-fade",
-  removalDelay: 160,
-  preloader: false,
-  fixedContentPos: false
-});
-$(".js-popup-inline").magnificPopup({
-  type: "inline"
-});
-$(".js-image-comment").magnificPopup({
-  type: "image",
-  gallery: {
-    enabled: true
-  }
-});
-$(".js-image-lightbox").magnificPopup({
-  type: "image",
-  image: {
-    markup: '<div class="mfp-figure">' + '<div class="mfp-close"></div>' + '<div class="mfp-img"></div>' + '<div class="mfp-bottom-bar">' + '<div class="mfp-title"></div>' + '<div class="mfp-counter"></div>' + '<div class="mfp-share">Поделиться в соцсетях: <span class="js-mfp-share"></span></div>' + "</div>" + '<div class="mfp-comments"></div>' + "</div>"
-  },
-  gallery: {
-    enabled: true
-  },
-  alignTop: true,
-  //closeBtnInside: false,
-  callbacks: {
-    change: function change() {
-      var popup = this,
-        id = popup.currItem.el.data("id"),
-        share = popup.currItem.el.data("share");
-      popup.content.find(".js-mfp-share").html($(share).clone(true));
-      $.post(document.location.href, {
-        action: "comments",
-        thread: "file-" + id
-      }, function (response) {
-        popup.content.find(".mfp-comments").html(response);
-      });
+  document.querySelectorAll('a[href$=".jpg"], a[href$=".jpeg"], a[href$=".JPG"], a[href$=".png"], a[href$=".gif"], a[href$=".webp"], a[href$=".PNG"], a[href$=".JPEG"], a[href$=".GIF"], a[href$=".WEBP"]').forEach(function (link) {
+    if (link.hasAttribute("data-fslightbox") || link.hasAttribute("target")) {
+      return;
     }
+    link.setAttribute("data-fslightbox", "images");
+    added = true;
+  });
+  if (added && typeof window.refreshFsLightbox === "function") {
+    window.refreshFsLightbox();
   }
-});
-$(".js-video-lightbox").magnificPopup({
-  type: "inline",
-  gallery: {
-    enabled: true
-  },
-  alignTop: true,
-  callbacks: {
-    change: function change() {
-      var popup = this,
-        id = popup.currItem.el.data("id");
-      $.post(document.location.href, {
-        action: "comments",
-        thread: "file-" + id
-      }, function (response) {
-        popup.content.find(".mfp-comments").html(response);
-      });
-    }
-  }
-});
-var hash_video = location.hash.match(new RegExp("video=([^&]*)"));
-if (hash_video) {
-  $('.js-video-lightbox[data-id="' + hash_video[1] + '"]').click();
 }
-var hash_image = location.hash.match(new RegExp("image=([^&]*)"));
-if (hash_image) {
-  $('.js-image-lightbox[data-id="' + hash_image[1] + '"]').click();
-}
+initFsLightbox();
+$(document).on("ajaxComplete", function () {
+  setTimeout(initFsLightbox, 0);
+});
 $(".js-slider").slick({
   autoplay: true,
   autoplaySpeed: 3000,
@@ -16907,10 +17069,6 @@ $(".js-video-modal").each(function () {
 });
 
 /** Формы загрузки файлов **/
-$(".js-download-popup").magnificPopup({
-  type: "inline",
-  midClick: true
-});
 $(".js-insert-file").each(function (i, wrapper) {
   var $wrapper = $(wrapper);
   $wrapper.find(".ms2galleryform-file-image-wrapper").append("<span>Вставить</span>");

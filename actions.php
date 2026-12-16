@@ -147,6 +147,77 @@ try {
                 'url' => $modx->getOption('site_url') . $filepath
             ];
             break;
+        case 'profile/trophy-upload':
+            // Фотография-трофей для автора: файл в assets/images/users/trophies/<id>,
+            // путь сохраняется в extended[trophy_photos] при сохранении профиля.
+            if (!$modx->user->isAuthenticated('web')) {
+                http_response_code(403);
+                throw new RuntimeException('Требуется авторизация.');
+            }
+            $profile = $modx->user->getOne('Profile');
+            $extended = $profile ? $profile->get('extended') : array();
+            if (is_string($extended)) {
+                $decoded = json_decode($extended, true);
+                $extended = is_array($decoded) ? $decoded : array();
+            }
+            if (!is_array($extended) || empty($extended['author'])) {
+                http_response_code(403);
+                throw new RuntimeException('Загрузка доступна только авторам.');
+            }
+            $csrf = isset($_POST['csrf']) ? (string)$_POST['csrf'] : '';
+            if (empty($_SESSION['Office']['csrf-token'])
+                || !hash_equals((string)$_SESSION['Office']['csrf-token'], $csrf)) {
+                http_response_code(403);
+                throw new RuntimeException('Неверный CSRF-токен. Обновите страницу.');
+            }
+            if (!isset($_FILES['file']['error']) || is_array($_FILES['file']['error'])) {
+                throw new RuntimeException('Invalid parameters.');
+            }
+            switch ($_FILES['file']['error']) {
+                case UPLOAD_ERR_OK:
+                    break;
+                case UPLOAD_ERR_NO_FILE:
+                    throw new RuntimeException('Файл не выбран.');
+                case UPLOAD_ERR_INI_SIZE:
+                case UPLOAD_ERR_FORM_SIZE:
+                    throw new RuntimeException('Файл слишком большой.');
+                default:
+                    throw new RuntimeException('Ошибка загрузки файла.');
+            }
+            if ($_FILES['file']['size'] > 20 * 1024 * 1024) {
+                throw new RuntimeException('Файл больше 20 МБ.');
+            }
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $mimeMap = array(
+                'image/jpeg' => 'jpg',
+                'image/png' => 'png',
+                'image/gif' => 'gif',
+                'image/webp' => 'webp',
+            );
+            $mime = $finfo->file($_FILES['file']['tmp_name']);
+            if (!isset($mimeMap[$mime])) {
+                throw new RuntimeException('Можно загружать только изображения: jpg, png, gif, webp.');
+            }
+            $ext = $mimeMap[$mime];
+            $userId = (int)$modx->user->id;
+            $relDir = 'assets/images/users/trophies/' . $userId;
+            $absDir = $_SERVER['DOCUMENT_ROOT'] . '/' . $relDir;
+            if (!is_dir($absDir) && !mkdir($absDir, 0775, true) && !is_dir($absDir)) {
+                throw new RuntimeException('Не удалось создать каталог для файла.');
+            }
+            $safeName = sha1_file($_FILES['file']['tmp_name']) . '.' . $ext;
+            $absFile = $absDir . '/' . $safeName;
+            if (!is_file($absFile)) {
+                if (!move_uploaded_file($_FILES['file']['tmp_name'], $absFile)) {
+                    throw new RuntimeException('Не удалось сохранить файл.');
+                }
+                @chmod($absFile, 0644);
+            }
+            $response = [
+                'success' => true,
+                'url' => '/' . $relDir . '/' . $safeName,
+            ];
+            break;
         case 'comment/upload':
             // Картинка для комментария форума: вставляется в текст как html,
             // в БД (TicketFile) не пишется. Только для авторизованных на сайте.

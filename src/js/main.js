@@ -7,117 +7,40 @@ $(document).on("af_complete", function (e, response) {
   response.form.parents(".uk-modal").find(".uk-modal-close").click();
 });
 
-/* Лайтбокс */
-$(
-  'a[href$=".jpg"], a[href$=".jpeg"], a[href$=".JPG"], a[href$=".png"], a[href$=".gif"]',
-)
-  .not('[target="_blank"]')
-  .magnificPopup({
-    type: "image",
-    gallery: {
-      enabled: true,
-    },
+/* fslightbox: изображения в комментариях и ссылки-картинки без target="_blank" */
+function initFsLightbox() {
+  var added = false;
+
+  document.querySelectorAll(".comment-image").forEach(function (link) {
+    if (!link.hasAttribute("data-fslightbox")) {
+      link.setAttribute("data-fslightbox", "comments");
+      added = true;
+    }
   });
-$(document).on("click", ".comment-image", function () {
-  $.magnificPopup.open({
-    items: {
-      src: $(this).attr("href"),
-    },
-    type: "image",
-  });
-  return false;
-});
-$(".js-popup-map").magnificPopup({
-  disableOn: 700,
-  type: "iframe",
-  mainClass: "mfp-fade",
-  removalDelay: 160,
-  preloader: false,
 
-  fixedContentPos: false,
-});
-$(".js-popup-inline").magnificPopup({
-  type: "inline",
-});
-$(".js-image-comment").magnificPopup({
-  type: "image",
-  gallery: {
-    enabled: true,
-  },
-});
-$(".js-image-lightbox").magnificPopup({
-  type: "image",
-  image: {
-    markup:
-      '<div class="mfp-figure">' +
-      '<div class="mfp-close"></div>' +
-      '<div class="mfp-img"></div>' +
-      '<div class="mfp-bottom-bar">' +
-      '<div class="mfp-title"></div>' +
-      '<div class="mfp-counter"></div>' +
-      '<div class="mfp-share">Поделиться в соцсетях: <span class="js-mfp-share"></span></div>' +
-      "</div>" +
-      '<div class="mfp-comments"></div>' +
-      "</div>",
-  },
-  gallery: {
-    enabled: true,
-  },
-  alignTop: true,
-  //closeBtnInside: false,
-  callbacks: {
-    change: function () {
-      var popup = this,
-        id = popup.currItem.el.data("id"),
-        share = popup.currItem.el.data("share");
+  document
+    .querySelectorAll(
+      'a[href$=".jpg"], a[href$=".jpeg"], a[href$=".JPG"], a[href$=".png"], a[href$=".gif"], a[href$=".webp"], a[href$=".PNG"], a[href$=".JPEG"], a[href$=".GIF"], a[href$=".WEBP"]',
+    )
+    .forEach(function (link) {
+      if (
+        link.hasAttribute("data-fslightbox") ||
+        link.hasAttribute("target")
+      ) {
+        return;
+      }
+      link.setAttribute("data-fslightbox", "images");
+      added = true;
+    });
 
-      popup.content.find(".js-mfp-share").html($(share).clone(true));
-
-      $.post(
-        document.location.href,
-        {
-          action: "comments",
-          thread: "file-" + id,
-        },
-        function (response) {
-          popup.content.find(".mfp-comments").html(response);
-        },
-      );
-    },
-  },
-});
-$(".js-video-lightbox").magnificPopup({
-  type: "inline",
-  gallery: {
-    enabled: true,
-  },
-  alignTop: true,
-  callbacks: {
-    change: function () {
-      var popup = this,
-        id = popup.currItem.el.data("id");
-
-      $.post(
-        document.location.href,
-        {
-          action: "comments",
-          thread: "file-" + id,
-        },
-        function (response) {
-          popup.content.find(".mfp-comments").html(response);
-        },
-      );
-    },
-  },
-});
-var hash_video = location.hash.match(new RegExp("video=([^&]*)"));
-if (hash_video) {
-  $('.js-video-lightbox[data-id="' + hash_video[1] + '"]').click();
+  if (added && typeof window.refreshFsLightbox === "function") {
+    window.refreshFsLightbox();
+  }
 }
-var hash_image = location.hash.match(new RegExp("image=([^&]*)"));
-if (hash_image) {
-  $('.js-image-lightbox[data-id="' + hash_image[1] + '"]').click();
-}
+initFsLightbox();
+$(document).on("ajaxComplete", function () {
+  setTimeout(initFsLightbox, 0);
+});
 
 $(".js-slider").slick({
   autoplay: true,
@@ -377,11 +300,6 @@ $(".js-video-modal").each(function () {
 });
 
 /** Формы загрузки файлов **/
-$(".js-download-popup").magnificPopup({
-  type: "inline",
-  midClick: true,
-});
-
 $(".js-insert-file").each(function (i, wrapper) {
   var $wrapper = $(wrapper);
 
