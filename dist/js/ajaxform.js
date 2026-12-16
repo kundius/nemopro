@@ -58,7 +58,17 @@ var AjaxForm = {
                         }
                     }
                     else {
-                        AjaxForm.Message.success(response.message);
+                        var successBlock = form.find('[data-af-success]').first();
+                        if (successBlock.length) {
+                            successBlock.find('[data-af-success-message]').html(response.message || '');
+                            successBlock.addClass('is-visible').attr('aria-hidden', false);
+                            successBlock.find('[data-af-success-close]').off('click.afSuccess').on('click.afSuccess', function (event) {
+                                event.preventDefault();
+                                successBlock.removeClass('is-visible').attr('aria-hidden', true);
+                            });
+                        } else {
+                            AjaxForm.Message.success(response.message);
+                        }
                         form.find('.error').removeClass('error');
                         form[0].reset();
                         //noinspection JSUnresolvedVariable
